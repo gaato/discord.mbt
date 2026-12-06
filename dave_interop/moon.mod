@@ -20,5 +20,5 @@ source = "src"
 
 import {
   "gaato/dave@0.3.1",
-  "moonbitstack/mooncrypt@0.5.2",
+  "moonbitstack/mooncrypt@0.5.3",
 }
