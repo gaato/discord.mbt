@@ -155,7 +155,7 @@ jobs:
           $installer = Join-Path $env:RUNNER_TEMP "install-moonbit.ps1"
           Invoke-WebRequest -Uri "https://cli.moonbitlang.com/install/powershell.ps1" -OutFile $installer
           $actual = (Get-FileHash -Algorithm SHA256 $installer).Hash.ToLowerInvariant()
-          if ($actual -ne "a5101e91ffa9905fb25cd009b9a4aa942971a294bd055c89836e3af89b710c64") {
+          if ($actual -ne "1b36c041bb5089a579a4ced44f0b8f1d8c21caddcb5a980bc31027955f9b720a") {
             throw "MoonBit installer SHA-256 mismatch: $actual"
           }
           & $installer
