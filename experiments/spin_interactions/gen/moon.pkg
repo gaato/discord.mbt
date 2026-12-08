@@ -6,6 +6,10 @@ import {
   "gaato/spin-discord/gen/interface/wasi/http/incoming-handler",
 }
 
+// The Wasm build is a core module that wasm-tools embeds into the Spin
+// component, which exports the entries below.
+pkgtype(kind: "foreign_library")
+
 options(
   link: {
     "wasm": {
