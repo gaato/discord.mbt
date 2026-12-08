@@ -447,7 +447,7 @@ fn AppBuilder::validate(self : AppBuilder) -> Unit raise AppConfigError {
       if paths.contains(key) {
         raise DuplicateCommandPath(command=command.name_, path=path.join("/"))
       }
-      paths.add(key)
+      paths.insert(key)
     }
     if command.definition.limit_violations() is [violation, ..] {
       raise CommandOutsideLimits(command=command.name_, violation~)
@@ -495,7 +495,7 @@ fn AppBuilder::validate(self : AppBuilder) -> Unit raise AppConfigError {
         if seen.contains(field) {
           raise DuplicateModalTextInput(custom_id~, field~)
         }
-        seen.add(field)
+        seen.insert(field)
       }
     }
   }

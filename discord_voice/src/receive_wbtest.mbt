@@ -70,7 +70,7 @@ impl DaveBackend for ReceiveTestDave with fn prepare_remote_ratchet(
   protocol_version~,
 ) {
   ignore(protocol_version)
-  self.remote_users.add(user_id)
+  self.remote_users.insert(user_id)
 }
 
 ///|

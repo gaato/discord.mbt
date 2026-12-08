@@ -351,7 +351,7 @@ impl DaveBackend for LibdaveBackend with fn encrypt_opus(self, ssrc~, frame) {
     with_libdave("assign outbound Opus SSRC", () => {
       self.encryptor.assign_ssrc_to_codec(ssrc~, codec=Opus)
     })
-    self.assigned_opus_ssrcs.add(ssrc)
+    self.assigned_opus_ssrcs.insert(ssrc)
   }
   with_libdave("encrypt Opus frame", () => {
     self.encryptor.encrypt(media_type=Audio, ssrc~, frame)
@@ -391,7 +391,7 @@ fn parse_snowflake(value : String, field : String) -> UInt64 raise DaveError {
 fn parse_roster(roster : Array[String]) -> Set[UInt64] raise DaveError {
   let parsed : Set[UInt64] = Set([])
   for user_id in roster {
-    parsed.add(parse_snowflake(user_id, "roster user ID"))
+    parsed.insert(parse_snowflake(user_id, "roster user ID"))
   }
   parsed
 }
@@ -526,7 +526,7 @@ fn DaveMachine::handle_commit(
     CommitApplied(changes~) => {
       for change in changes {
         match change {
-          UpsertDaveMember(user_id~) => self.mls_roster.add(user_id)
+          UpsertDaveMember(user_id~) => self.mls_roster.insert(user_id)
           RemoveDaveMember(user_id~) => self.mls_roster.remove(user_id)
         }
       }
@@ -547,7 +547,7 @@ fn DaveMachine::handle_welcome(
     WelcomeApplied(changes~) => {
       for change in changes {
         match change {
-          UpsertDaveMember(user_id~) => self.mls_roster.add(user_id)
+          UpsertDaveMember(user_id~) => self.mls_roster.insert(user_id)
           RemoveDaveMember(user_id~) => self.mls_roster.remove(user_id)
         }
       }
@@ -619,7 +619,7 @@ pub fn DaveMachine::handle(
       }
       for user_id in parsed {
         if user_id != self.self_user_id {
-          self.connected_roster.add(user_id)
+          self.connected_roster.insert(user_id)
           self.backend.recognize_user(user_id~)
           if self.mls_roster.contains(user_id) {
             self.backend.prepare_remote_ratchet(

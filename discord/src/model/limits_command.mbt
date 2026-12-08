@@ -116,7 +116,7 @@ fn LimitChecker::command_options(
         "`\{option.name}` repeats an earlier option name",
       )
     }
-    seen.add(option.name)
+    seen.insert(option.name)
     self.command_name("\{option_path}.name", option.name, chat_input=true)
     if nullable_map(option.name_localizations) is Some(localized) {
       for locale, value in localized {

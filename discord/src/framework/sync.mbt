@@ -246,7 +246,7 @@ pub fn plan_command_sync(
   let declared_keys : Set[String] = Set([])
   for spec in declared {
     let key = command_key(spec.typ, spec.name)
-    declared_keys.add(key)
+    declared_keys.insert(key)
     let name = command_name(spec.typ, spec.name)
     let json = spec.to_json()
     payload.push(json)

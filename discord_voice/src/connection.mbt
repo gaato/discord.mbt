@@ -658,7 +658,7 @@ async fn VoiceConnection::handle_message(
   match message {
     ClientsConnect(user_ids~) =>
       for user_id in user_ids {
-        self.roster.add(user_id)
+        self.roster.insert(user_id)
       }
     ClientDisconnect(user_id~) => self.roster.remove(user_id)
     DaveMlsExternalSender(payload~) if self.dave is None =>
