@@ -76,7 +76,7 @@ pub async fn Coordinator::serve(
       runner.val = Some(inner)
       started.release()
       inner.spawn_bg(() => {
-        server.run_forever(allow_failure=true, (conn, _) => {
+        server.run_forever(allow_failure=true, conn => {
           // A client host that dies holding a bucket never sends EOF; only
           // probing lets cleanup release the bucket for everyone else.
           keep_alive(conn)
@@ -86,7 +86,7 @@ pub async fn Coordinator::serve(
     })
   })
   started.acquire()
-  { address: server.addr.to_string(), runner, }
+  { address: server.local_addr().to_string(), runner, }
 }
 
 ///|

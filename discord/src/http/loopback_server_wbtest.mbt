@@ -34,12 +34,12 @@ async fn with_recording_server(
           conn.send_response(status, reason_of(status), extra_headers={
             "Content-Type": "application/json",
           })
-          conn.write_string(body)
+          conn.text.write(body)
         }
         conn.end_response()
       })
     })
-    let client = Client("test-token", base_url="http://\{server.addr}")
+    let client = Client("test-token", base_url="http://\{server.local_addr()}")
     defer client.close()
     run(client, exchanges)
   })
@@ -61,7 +61,7 @@ async test "a stalled response body times out and releases the bucket once" {
   let limiter = TimeoutTestLimiter(() => ())
   let client = Client(
     "test-token",
-    base_url="http://\{server.addr}",
+    base_url="http://\{server.local_addr()}",
     limiter~,
     request_timeout_ms=200,
     // A timed-out GET may be sent again; this test is about one attempt.
@@ -78,7 +78,7 @@ async test "a stalled response body times out and releases the bucket once" {
         conn.send_response(200, "OK", extra_headers={
           "Content-Type": "application/json",
         })
-        conn.write_string("{")
+        conn.text.write("{")
         conn.flush_partial_data()
         @async.sleep(60000)
         conn.end_response()
@@ -275,7 +275,7 @@ async test "the default transport times its phases on the client's clock" {
   let clock = @transport.VirtualClock()
   let client = Client(
     "test-token",
-    base_url="http://\{server.addr}",
+    base_url="http://\{server.local_addr()}",
     request_timeout_ms=30000,
     // A timed-out GET may be sent again; this test is about one attempt.
     max_retries=0,

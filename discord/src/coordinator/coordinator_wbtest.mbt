@@ -328,13 +328,13 @@ async fn with_silent_coordinator(
     let server = @socket.TcpServer(@socket.Addr::parse("127.0.0.1:0"))
     let connections = Ref(0)
     group.spawn_bg(no_wait=true, () => {
-      server.run_forever(allow_failure=true, (conn, _) => {
+      server.run_forever(allow_failure=true, conn => {
         connections.val += 1
         conn.read_until(b"\n") |> ignore
         @async.sleep(5_000)
       })
     })
-    run(server.addr.to_string(), connections)
+    run(server.local_addr().to_string(), connections)
   })
 }
 
@@ -585,7 +585,7 @@ async fn with_scripted_coordinator(
   @async.with_task_group(group => {
     let server = @socket.TcpServer(@socket.Addr::parse("127.0.0.1:0"))
     group.spawn_bg(no_wait=true, () => {
-      server.run_forever(allow_failure=true, (conn, _) => {
+      server.run_forever(allow_failure=true, conn => {
         while true {
           conn.read_until(b"\n") |> ignore
           conn.write(@utf8.encode(reply))
@@ -595,7 +595,7 @@ async fn with_scripted_coordinator(
         }
       })
     })
-    run(server.addr.to_string())
+    run(server.local_addr().to_string())
   })
 }
 
@@ -712,7 +712,7 @@ async test "a client still works with an older coordinator's integer leases" {
     let released : Array[Json] = []
     let omit_lease = Ref(false)
     group.spawn_bg(no_wait=true, () => {
-      server.run_forever(allow_failure=true, (conn, _) => {
+      server.run_forever(allow_failure=true, conn => {
         while conn.read_until(b"\n") is Some(bytes) {
           let line = @utf8.decode(bytes)
           let request = @json.parse(line)
@@ -729,7 +729,7 @@ async test "a client still works with an older coordinator's integer leases" {
         }
       })
     })
-    let limiter = RemoteRateLimiter::connect(server.addr.to_string())
+    let limiter = RemoteRateLimiter::connect(server.local_addr().to_string())
     defer limiter.close()
     let bucket = "POST:/channels/old-coordinator/messages"
     let admission_limiter_bucket = limiter.acquire(bucket, global_exempt=true)
@@ -829,7 +829,7 @@ async fn with_stalling_coordinator(
     let server = @socket.TcpServer(@socket.Addr::parse("127.0.0.1:0"))
     let ops : Array[String] = []
     group.spawn_bg(no_wait=true, () => {
-      server.run_forever(allow_failure=true, (conn, _) => {
+      server.run_forever(allow_failure=true, conn => {
         while conn.read_until(b"\n") is Some(bytes) {
           let line = @utf8.decode(bytes)
           guard @json.parse(line) is { "op": String(op), .. } else { break }
@@ -845,7 +845,7 @@ async fn with_stalling_coordinator(
         }
       })
     })
-    run(server.addr.to_string(), ops)
+    run(server.local_addr().to_string(), ops)
   })
 }
 
