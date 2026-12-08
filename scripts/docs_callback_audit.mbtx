@@ -65,7 +65,9 @@ fn surfaces() -> Array[Surface] {
         "poll",
       ],
       builders: [
-        ("discord/src/http/interaction_callback.mbt", "interaction_message_data"),
+        (
+          "discord/src/http/interaction_callback.mbt", "interaction_message_data",
+        ),
         ..shared_builders,
       ],
     },
@@ -93,7 +95,9 @@ fn surfaces() -> Array[Surface] {
         "poll",
       ],
       builders: [
-        ("discord/src/http/api_interaction.mbt", "Client::edit_original_response"),
+        (
+          "discord/src/http/api_interaction.mbt", "Client::edit_original_response",
+        ),
         ..shared_builders,
       ],
     },
@@ -230,7 +234,9 @@ fn audit(
       } else if allowed.contains(key) {
         used.add(key)
       } else {
-        problems.push("\{surface.name}: `\{field}` is neither sent nor explained")
+        problems.push(
+          "\{surface.name}: `\{field}` is neither sent nor explained",
+        )
       }
     }
     for field in surface.sends {
@@ -269,7 +275,8 @@ fn must_fail(run : () -> Unit raise) -> Unit raise {
 async fn main {
   let args = @env.args()
   let self_test = args.length() == 3 && args[2] == "--self-test"
-  if args.length() < 2 || args.length() > 3 ||
+  if args.length() < 2 ||
+    args.length() > 3 ||
     (args.length() == 3 && !self_test) {
     fail(
       "usage: moon run scripts/docs_callback_audit.mbtx DISCORD_API_DOCS_DIR [--self-test]",

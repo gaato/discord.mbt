@@ -160,8 +160,8 @@ fn scan(files : Array[(String, String)]) -> Map[String, Array[Int32]] {
 /// The allowed uses, keyed as `scan` keys them, with how many each key
 /// allows: every use needs its own entry, so a second use of the same entry
 /// point in an allowed function needs a second line and its own reason.
-fn parse_allow(text : String) -> Map[String, Int] raise {
-  let allowed : Map[String, Int] = Map([])
+fn parse_allow(text : String) -> Map[String, Int32] raise {
+  let allowed : Map[String, Int32] = Map([])
   for raw in text.split("\n") {
     let line = raw.trim().to_owned()
     if line.is_empty() || line.has_prefix("#") {
