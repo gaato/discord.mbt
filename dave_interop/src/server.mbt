@@ -43,7 +43,7 @@ fn write_varint(buffer : Buffer, value : Int32) -> Unit {
 ///|
 fn write_opaque(buffer : Buffer, value : BytesView) -> Unit {
   write_varint(buffer, value.length())
-  buffer.write_bytes(value)
+  buffer.write_bytesview(value)
 }
 
 ///|
@@ -73,14 +73,14 @@ fn VoiceServer::sign(
   content.write_uint_be(0) // the first external sender
   write_opaque(content, b"") // authenticated_data
   content.write_byte(2) // ContentType proposal
-  content.write_bytes(proposal)
+  content.write_bytesview(proposal)
   let content = content.to_bytes()
   // FramedContentTBS has no GroupContext for an external sender (RFC 9420
   // §6.1), and SignWithLabel signs a labelled SignContent (§5.1.2).
   let tbs = Buffer()
   tbs.write_uint16_be(1) // mls10
   tbs.write_uint16_be(1) // mls_public_message
-  tbs.write_bytes(content)
+  tbs.write_bytesview(content)
   let sign_content = Buffer()
   write_opaque(sign_content, b"MLS 1.0 FramedContentTBS")
   write_opaque(sign_content, tbs.to_bytes())
@@ -93,12 +93,12 @@ fn VoiceServer::sign(
   let message = Buffer()
   message.write_uint16_be(1) // mls10
   message.write_uint16_be(1) // mls_public_message
-  message.write_bytes(content)
+  message.write_bytesview(content)
   write_opaque(message, signature)
   // ProposalRef = RefHash("MLS 1.0 Proposal Reference", AuthenticatedContent).
   let authenticated = Buffer()
   authenticated.write_uint16_be(1) // mls_public_message
-  authenticated.write_bytes(content)
+  authenticated.write_bytesview(content)
   write_opaque(authenticated, signature)
   let ref_input = Buffer()
   write_opaque(ref_input, b"MLS 1.0 Proposal Reference")
@@ -115,7 +115,7 @@ pub fn VoiceServer::add(
 ) -> SignedProposal {
   let proposal = Buffer()
   proposal.write_uint16_be(1) // ProposalType add
-  proposal.write_bytes(key_package)
+  proposal.write_bytesview(key_package)
   self.sign(epoch, proposal.to_bytes())
 }
 
@@ -137,7 +137,7 @@ pub fn VoiceServer::remove(
 pub fn append(proposals : ArrayView[SignedProposal]) -> Bytes {
   let messages = Buffer()
   for proposal in proposals {
-    messages.write_bytes(proposal.message)
+    messages.write_bytesview(proposal.message)
   }
   let payload = Buffer()
   payload.write_byte(0) // append

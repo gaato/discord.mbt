@@ -3,6 +3,7 @@
 ///
 /// The argument list is fixed by `handler.js`: an empty `signature` or
 /// `timestamp` string means the header was absent.
+#export_name("start_signed_interaction")
 pub fn start_signed_interaction(
   token : String,
   application_id : String,

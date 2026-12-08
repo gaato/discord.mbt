@@ -38,6 +38,7 @@ extern "js" fn wake_on_abort(
 ///|
 /// Start the bot. Its promise settles on graceful return or failure, while
 /// `sessions()` returns a fresh JSON snapshot for Durable Object storage.
+#export_name("start_bot")
 pub fn start_bot(
   token : String,
   gateway_url : String,
