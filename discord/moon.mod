@@ -23,7 +23,7 @@ warnings = "-implicit_impl_as_method"
 
 import {
   "gaato/mttp@0.5.2",
-  "gaato/mttp_core@0.3.2",
+  "gaato/mttp_core@0.3.3",
   "hustcer/ed25519@0.6.2",
   "gaato/codec_bytes@0.1.3",
   "gaato/deflate@0.4.1",

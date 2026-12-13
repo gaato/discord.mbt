@@ -26,7 +26,7 @@ warnings = "-implicit_impl_as_method"
 import {
   "gaato/discord@0.19.2",
   "gaato/dave@0.3.1",
-  "gaato/mttp_core@0.3.2",
+  "gaato/mttp_core@0.3.3",
   "gaato/mttp@0.5.2",
 }
 
