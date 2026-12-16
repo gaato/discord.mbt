@@ -1,4 +1,27 @@
 ///|
+test "Text Display has a 4000 character limit in messages and modals" {
+  for n in [4000, 4001] {
+    let text : @model.Component = TextDisplay({
+      id: None,
+      content: "😀".repeat(n),
+    })
+    for
+      errors in [
+        @model.message_component_limit_violations([text]),
+        @model.modal_limit_violations(title="Info", components=[text]),
+      ] {
+      if n == 4000 {
+        assert_eq(errors.length(), 0)
+      } else {
+        assert_eq(errors.length(), 1)
+        assert_eq(errors[0].path, "components[0].content")
+        assert_true(errors[0].reason.contains("4000"))
+      }
+    }
+  }
+}
+
+///|
 test "message limit traversal does not skip children nested inside a Label" {
   // Raw component trees may contain modal-only nodes. The limit walker must
   // still inspect descendants; structural legality is a separate concern.
@@ -651,7 +674,7 @@ test "message validation preserves nested paths and nearest custom id" {
 }
 
 ///|
-test "realistic fully valid message and undocumented lengths" {
+test "realistic message, text length and position validation" {
   let component : Json = {
     "type": 17,
     "accent_color": 5793266,
@@ -717,7 +740,15 @@ test "realistic fully valid message and undocumented lengths" {
   debug_inspect(limit_check(component, modal=false), content="[]")
   debug_inspect(
     limit_check({ "type": 10, "content": limit_text(10000) }, modal=false),
-    content="[]",
+    content=(
+      #|[
+      #|  {
+      #|    path: "components[0].content",
+      #|    custom_id: None,
+      #|    reason: "10000 characters (at most 4000)",
+      #|  },
+      #|]
+    ),
   )
   // Position validation is deliberately separate; the top-level count counts rows.
   let button : @model.Component = @json.from_json({ "type": 2, "style": 1 })
@@ -730,7 +761,7 @@ test "realistic fully valid message and undocumented lengths" {
       {
         "type": 1,
         "components": [
-          { "type": 10, "content": limit_text(10000) },
+          { "type": 10, "content": limit_text(4000) },
           { "type": 2, "style": 1, "label": "Hi" },
         ],
       },

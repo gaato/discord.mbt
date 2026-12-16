@@ -6,6 +6,13 @@ releases (0.x → 0.y) may contain breaking changes; patch releases do not.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-16
+
+### Changed
+
+- Updated the voice gateway and stream bookkeeping for MoonBit 1.0.0-rc2.
+  The 0.10.22 toolchain can still use `gaato/discord_voice@0.9.2`.
+
 ## [0.9.2] - 2026-11-21
 
 ### Changed

@@ -242,11 +242,11 @@ pub async fn Client::create_guild_channel(
 /// One entry of a Modify Guild Channel Positions request. Fields left unset
 /// are omitted so Discord keeps their current value; `clear_parent_id=true`
 /// sends a JSON null that moves the channel out of its category.
-pub struct GuildChannelPosition {
-  priv id : @model.ChannelId
-  priv position : Int32?
-  priv lock_permissions : Bool?
-  priv parent_id : @sdkjson.Presence[@model.ChannelId]
+struct GuildChannelPosition {
+  id : @model.ChannelId
+  position : Int32?
+  lock_permissions : Bool?
+  parent_id : @sdkjson.Presence[@model.ChannelId]
 }
 
 ///|

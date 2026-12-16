@@ -40,6 +40,9 @@ pub(all) struct Message {
   // Not modeled: message soundboard_sounds is not in the public documentation.
   // Not modeled: full message stickers are deprecated in favor of sticker_items.
   shared_client_theme : SharedClientTheme?
+  /// The user who triggered the message when different from its author,
+  /// such as the person who added a bot to a guild.
+  actor : User?
 }
 
 ///|

@@ -44,15 +44,11 @@ pub fn BotError::to_string(Self) -> String
 pub impl Show for BotError
 
 // Types and methods
-pub struct Bot {
-  // private fields
-}
+type Bot
 pub async fn Bot::run(Self) -> Unit
 pub fn Bot::sessions(Self) -> Map[Int32, BotSession]
 
-pub struct BotBuilder {
-  // private fields
-}
+type BotBuilder
 pub fn BotBuilder::BotBuilder(@app.App, token~ : String, intents? : @model.Intents, capabilities? : @model.GatewayCapabilities, client? : @http.Client, gateway_url? : String, shards? : ShardConfig, compress? : Bool, compression? : @gateway.GatewayCompression, identify_queue? : &@queue.IdentifyQueue, sync? : @app.CommandScope, sync_unowned? : @framework.UnownedCommands, sessions? : Map[Int32, BotSession], event_backlog? : Int32, shutdown_grace_ms? : Int32, max_message_bytes? : Int32) -> Self
 pub fn BotBuilder::attach_cache(Self, @cache.InMemoryCache) -> Unit
 pub fn BotBuilder::build(Self) -> Bot raise BotConfigError
@@ -71,9 +67,7 @@ pub(all) struct BotSession {
 }
 pub fn BotSession::to_json(Self) -> @json.Json
 
-pub struct EventType[T] {
-  // private fields
-}
+type EventType[T]
 pub fn[T] EventType::kind(Self[T]) -> @model.EventKind
 pub fn[T] EventType::project(Self[T], @model.Event) -> T?
 pub fn[T] EventType::required_intents(Self[T]) -> @model.Intents
@@ -166,9 +160,7 @@ pub(all) struct FetchedMembers {
   not_found : Array[@json.Json]
 }
 
-pub struct GatewayCtx {
-  // private fields
-}
+type GatewayCtx
 pub fn GatewayCtx::app(Self) -> @app.AppCtx
 pub fn GatewayCtx::cache(Self) -> @cache.InMemoryCache?
 pub fn GatewayCtx::channel_ref(Self, @model.Id[@model.ChannelMarker]) -> @http.ChannelRef
@@ -194,9 +186,7 @@ pub fn GatewayCtx::user_ref(Self, @model.Id[@model.UserMarker]) -> @http.UserRef
 pub async fn[T] GatewayCtx::wait_for(Self, EventType[T], (T) -> Bool, timeout_ms? : Int32) -> T?
 pub async fn[A] GatewayCtx::wait_for_component(Self, @app.ComponentRoute[A], A, user? : @model.Id[@model.UserMarker], timeout_ms? : Int32) -> @framework.ComponentCtx?
 
-pub struct PendingEvent[T] {
-  // private fields
-}
+type PendingEvent[T]
 pub fn[T] PendingEvent::cancel(Self[T]) -> Unit
 pub async fn[T] PendingEvent::wait(Self[T], timeout_ms? : Int32) -> T?
 

@@ -1,5 +1,17 @@
 ///|
-test "animated WebP keeps animation and combines size query" {
+test "animated WebP and AVIF keep animation and combine size queries" {
+  assert_eq(
+    @util.user_avatar_url(Id(1UL), ImageHash("a_hash"), format=Avif, size=64),
+    "https://cdn.discordapp.com/avatars/1/a_hash.avif?animated=true&size=64",
+  )
+  assert_eq(
+    @util.user_avatar_url(Id(1UL), ImageHash("hash"), format=Avif, size=64),
+    "https://cdn.discordapp.com/avatars/1/hash.avif?size=64",
+  )
+  assert_eq(
+    @util.emoji_url(Id(2UL), format=Avif),
+    "https://cdn.discordapp.com/emojis/2.avif",
+  )
   assert_eq(
     @util.user_avatar_url(Id(1UL), ImageHash("a_hash"), format=Webp),
     "https://cdn.discordapp.com/avatars/1/a_hash.webp?animated=true",
@@ -40,6 +52,7 @@ test "static CDN endpoints accept raster formats but never GIF or animated defau
         (@util.CdnImageFormat::Png, "png"),
         (Jpeg, "jpeg"),
         (Webp, "webp"),
+        (Avif, "avif"),
       ] {
       assert_true(build(Some(format)).has_suffix("." + extension))
     }
@@ -90,10 +103,10 @@ test "animated CDN endpoint format and size matrix" {
   ]
   for build in builders {
     for size in [16, 32, 64, 128, 256, 512, 1024, 2048, 4096] {
-      for format in [@util.CdnImageFormat::Png, Jpeg, Webp, Gif] {
+      for format in [@util.CdnImageFormat::Png, Jpeg, Webp, Gif, Avif] {
         let url = build(format, size)
         assert_true(url.has_suffix("size=\{size}"))
-        assert_eq(url.contains("animated=true"), format == Webp)
+        assert_eq(url.contains("animated=true"), format is (Webp | Avif))
       }
     }
     for size in [0, 15, 100, 8192] {

@@ -1,58 +1,58 @@
 ///|
 /// An application id bound to the REST client that operates on it.
-pub struct ApplicationRef {
-  priv client : Client
-  priv application_id : @model.ApplicationId
+struct ApplicationRef {
+  client : Client
+  application_id : @model.ApplicationId
 }
 
 ///|
 /// One external application identity bound to the REST client.
-pub struct ApplicationIdentityRef {
-  priv client : Client
-  priv application_id : @model.ApplicationId
-  priv user_id : @model.UserId
-  priv provider_type : String
-  priv provider_issued_user_id : String
+struct ApplicationIdentityRef {
+  client : Client
+  application_id : @model.ApplicationId
+  user_id : @model.UserId
+  provider_type : String
+  provider_issued_user_id : String
 }
 
 ///|
 /// An application emoji id and its application id bound to the REST client.
-pub struct ApplicationEmojiRef {
-  priv client : Client
-  priv application_id : @model.ApplicationId
-  priv emoji_id : @model.EmojiId
+struct ApplicationEmojiRef {
+  client : Client
+  application_id : @model.ApplicationId
+  emoji_id : @model.EmojiId
 }
 
 ///|
 /// A global command id and its application id bound to the REST client.
-pub struct GlobalCommandRef {
-  priv client : Client
-  priv application_id : @model.ApplicationId
-  priv command_id : @model.CommandId
+struct GlobalCommandRef {
+  client : Client
+  application_id : @model.ApplicationId
+  command_id : @model.CommandId
 }
 
 ///|
 /// A guild command id and its application/guild ids bound to the REST client.
-pub struct GuildCommandRef {
-  priv client : Client
-  priv application_id : @model.ApplicationId
-  priv guild_id : @model.GuildId
-  priv command_id : @model.CommandId
+struct GuildCommandRef {
+  client : Client
+  application_id : @model.ApplicationId
+  guild_id : @model.GuildId
+  command_id : @model.CommandId
 }
 
 ///|
 /// An entitlement id and its application id bound to the REST client.
-pub struct EntitlementRef {
-  priv client : Client
-  priv application_id : @model.ApplicationId
-  priv entitlement_id : @model.EntitlementId
+struct EntitlementRef {
+  client : Client
+  application_id : @model.ApplicationId
+  entitlement_id : @model.EntitlementId
 }
 
 ///|
 /// A SKU id bound to the REST client that operates on it.
-pub struct SkuRef {
-  priv client : Client
-  priv sku_id : @model.SkuId
+struct SkuRef {
+  client : Client
+  sku_id : @model.SkuId
 }
 
 ///|

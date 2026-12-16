@@ -35,27 +35,27 @@ priv struct SuggestRoute {
 
 ///|
 /// A type-erased slash subcommand or subcommand group.
-pub struct SlashChild {
-  priv definition_ : @model.CommandOption
-  priv routes_ : Array[SlashRoute]
-  priv node_paths_ : Array[Array[String]]
-  priv nested_group_paths_ : Array[Array[String]]
-  priv suggest_routes_ : Array[SuggestRoute]
-  priv is_group_ : Bool
+struct SlashChild {
+  definition_ : @model.CommandOption
+  routes_ : Array[SlashRoute]
+  node_paths_ : Array[Array[String]]
+  nested_group_paths_ : Array[Array[String]]
+  suggest_routes_ : Array[SuggestRoute]
+  is_group_ : Bool
 }
 
 ///|
 /// An application-command definition with a context-aware decoder.
-pub struct Command[A] {
-  priv definition : @interaction.CommandSpec
-  priv decode : (@framework.CommandCtx) -> A raise
-  priv handler : InteractionHandler[A]
-  priv routes : Array[SlashRoute]?
-  priv node_paths : Array[Array[String]]
-  priv nested_group_paths : Array[Array[String]]
-  priv suggest_routes : Array[SuggestRoute]
-  priv checks : Array[CommandCheck]
-  priv cooldown : CooldownConfig?
+struct Command[A] {
+  definition : @interaction.CommandSpec
+  decode : (@framework.CommandCtx) -> A raise
+  handler : InteractionHandler[A]
+  routes : Array[SlashRoute]?
+  node_paths : Array[Array[String]]
+  nested_group_paths : Array[Array[String]]
+  suggest_routes : Array[SuggestRoute]
+  checks : Array[CommandCheck]
+  cooldown : CooldownConfig?
 }
 
 ///|
@@ -589,16 +589,16 @@ async fn dispatch_suggest(
 
 ///|
 /// A type-erased command consumed by an App executor.
-pub struct RegisteredCommand {
-  priv name_ : String
-  priv definition : @interaction.CommandSpec
-  priv node_paths_ : Array[Array[String]]
-  priv nested_group_paths_ : Array[Array[String]]
-  priv suggest_routes_ : Array[SuggestRoute]
-  priv checks_ : Array[CommandCheck]
-  priv cooldown_ : CooldownConfig?
-  priv ack_ : (@framework.CommandCtx) -> AckPlan
-  priv dispatch : async (
+struct RegisteredCommand {
+  name_ : String
+  definition : @interaction.CommandSpec
+  node_paths_ : Array[Array[String]]
+  nested_group_paths_ : Array[Array[String]]
+  suggest_routes_ : Array[SuggestRoute]
+  checks_ : Array[CommandCheck]
+  cooldown_ : CooldownConfig?
+  ack_ : (@framework.CommandCtx) -> AckPlan
+  dispatch : async (
     AppCtx,
     ComponentWaiter?,
     (AppWarning) -> Unit,

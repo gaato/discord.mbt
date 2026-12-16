@@ -14,10 +14,10 @@ pub(all) enum InteractionOutcome {
 
 ///|
 /// A gateway-free interaction dispatcher backed by a caller-owned task group.
-pub struct InteractionEndpoint {
-  priv framework : @framework.Framework
-  priv group : @async.TaskGroup
-  priv warn : (AppWarning) -> Unit
+struct InteractionEndpoint {
+  framework : @framework.Framework
+  group : @async.TaskGroup
+  warn : (AppWarning) -> Unit
 }
 
 ///|

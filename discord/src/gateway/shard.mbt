@@ -13,21 +13,21 @@ pub(all) enum ShardEvent {
 /// A single gateway connection with automatic heartbeat, resume, and
 /// reconnect. Pull events with `next`; the shard's tasks live in the task
 /// group passed to `start`, so cancelling the group tears the shard down.
-pub struct Shard {
-  priv events : @aqueue.Queue[ShardEvent]
-  priv command_limiter : CommandLimiter
-  priv presence_limiter : CommandLimiter
-  priv presence_gate : @async.Semaphore
-  priv send_gate : @async.Semaphore
-  priv mut transport : &GatewayTransport?
-  priv mut state : ShardState
-  priv mut session : Session?
-  priv mut latency : Int64?
-  priv mut closing : Bool
-  priv mut runner : @async.Task[Unit]?
-  priv mut presence : @model.UpdatePresence?
-  priv shard_id : Int32
-  priv telemetry_ : (@telemetry.TelemetryEvent) -> Unit
+struct Shard {
+  events : @aqueue.Queue[ShardEvent]
+  command_limiter : CommandLimiter
+  presence_limiter : CommandLimiter
+  presence_gate : @async.Semaphore
+  send_gate : @async.Semaphore
+  mut transport : &GatewayTransport?
+  mut state : ShardState
+  mut session : Session?
+  mut latency : Int64?
+  mut closing : Bool
+  mut runner : @async.Task[Unit]?
+  mut presence : @model.UpdatePresence?
+  shard_id : Int32
+  telemetry_ : (@telemetry.TelemetryEvent) -> Unit
 }
 
 ///|

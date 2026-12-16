@@ -2,11 +2,11 @@
 /// Sliding-window log limiter for gateway commands: Discord allows 120 sends
 /// per 60 seconds per connection; a few slots are reserved for heartbeats
 /// (which bypass this limiter), so user commands default to 115.
-pub struct CommandLimiter {
-  priv timestamps : Array[Int64]
-  priv limit : Int32
-  priv window_ms : Int64
-  priv clock_ : &@hclock.Clock
+struct CommandLimiter {
+  timestamps : Array[Int64]
+  limit : Int32
+  window_ms : Int64
+  clock_ : &@hclock.Clock
 }
 
 ///|

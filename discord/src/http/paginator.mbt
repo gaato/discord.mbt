@@ -7,8 +7,8 @@
 /// same cursor state. Empty and short REST pages both mark the sequence as
 /// finished, and the items a `collect` did not use come back first from the
 /// next call.
-pub struct Paginator[T] {
-  priv inner : @runtime.Paginator[T, DiscordHttpError]
+struct Paginator[T] {
+  inner : @runtime.Paginator[T, DiscordHttpError]
 }
 
 ///|

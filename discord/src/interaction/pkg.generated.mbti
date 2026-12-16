@@ -108,17 +108,13 @@ pub(all) suberror OptionError {
 }
 
 // Types and methods
-pub struct Arg[A] {
-  // private fields
-}
+type Arg[A]
 pub fn[A, B] Arg::map(Self[A], (A) -> B) -> Self[B]
 pub fn[A] Arg::optional(Self[A]) -> Self[A?]
 pub fn[A] Arg::validate(Self[A], (A) -> String?) -> Self[A]
 pub fn[A] Arg::with_default(Self[A], A) -> Self[A]
 
-pub struct Args[A] {
-  // private fields
-}
+type Args[A]
 pub fn[A] Args::custom(definitions~ : Array[@model.CommandOption], decode~ : (CommandOptions) -> A raise) -> Self[A]
 pub fn[A] Args::decode(Self[A], CommandOptions) -> A raise
 pub fn[A] Args::definitions(Self[A]) -> Array[@model.CommandOption]
@@ -136,9 +132,7 @@ pub fn[A] Args::suggestions(Self[A]) -> Array[SuggestHandler]
 pub fn Args::unit() -> Self[Unit]
 pub fn[A, B] Args::zip(Self[A], Self[B]) -> Self[(A, B)]
 
-pub struct CommandOptions {
-  // private fields
-}
+type CommandOptions
 pub fn CommandOptions::attachment(Self, String) -> @model.Attachment raise OptionError
 pub fn CommandOptions::bool(Self, String) -> Bool raise OptionError
 pub fn CommandOptions::bool_opt(Self, String) -> Bool? raise OptionError
@@ -193,15 +187,11 @@ pub(all) struct SuggestCtx {
   locale : String?
 }
 
-pub struct SuggestHandler {
-  // private fields
-}
+type SuggestHandler
 pub fn SuggestHandler::name(Self) -> String
 pub async fn SuggestHandler::suggest(Self, SuggestCtx, SuggestInput) -> Array[@model.CommandOptionChoice]
 
-pub struct SuggestInput {
-  // private fields
-}
+type SuggestInput
 pub fn SuggestInput::name(Self) -> String
 
 // Type aliases

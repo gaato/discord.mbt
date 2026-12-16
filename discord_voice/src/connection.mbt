@@ -71,46 +71,46 @@ pub const DEFAULT_VOICE_EVENT_BACKLOG : Int32 = 256
 /// High-level owner of voice gateway, UDP media, DAVE, sender, and receiver
 /// tasks. All background work is attached to the task group passed to `start`
 /// and ends when the connection closes.
-pub struct VoiceConnection {
-  priv events : @aqueue.Queue[VoiceEvent]
-  priv event_backlog : Int32
-  priv playback : @aqueue.Queue[PlaybackRequest]
-  priv subscriptions : Array[VoiceReceiveStream]
-  priv user_id : String
-  priv mut channel_id : UInt64
-  priv leave_ : async () -> Unit
-  priv rejoin_ : async () -> VoiceCredentials
-  priv next_server_ : async () -> VoiceServer?
-  priv next_channel_ : async () -> UInt64?
-  priv server_timeout_ms : Int32
-  priv connector_ : async (String) -> &VoiceTransport
-  priv udp_opener_ : async (String, Int32) -> &VoiceUdp
-  priv telemetry_ : (VoiceTelemetry) -> Unit
-  priv clock_ : &@hclock.Clock
-  priv rand_ : @random.Rand
-  priv receiver : ReceivePipeline
-  priv roster : Set[String]
-  priv mut dave : DaveMachine?
-  priv mut pending_dave_external_sender : Bytes?
+struct VoiceConnection {
+  events : @aqueue.Queue[VoiceEvent]
+  event_backlog : Int32
+  playback : @aqueue.Queue[PlaybackRequest]
+  subscriptions : Array[VoiceReceiveStream]
+  user_id : String
+  mut channel_id : UInt64
+  leave_ : async () -> Unit
+  rejoin_ : async () -> VoiceCredentials
+  next_server_ : async () -> VoiceServer?
+  next_channel_ : async () -> UInt64?
+  server_timeout_ms : Int32
+  connector_ : async (String) -> &VoiceTransport
+  udp_opener_ : async (String, Int32) -> &VoiceUdp
+  telemetry_ : (VoiceTelemetry) -> Unit
+  clock_ : &@hclock.Clock
+  rand_ : @random.Rand
+  receiver : ReceivePipeline
+  roster : Set[String]
+  mut dave : DaveMachine?
+  mut pending_dave_external_sender : Bytes?
   /// The credentials of the current gateway, and the server change the event
   /// pump acts on next.
-  priv mut credentials : VoiceCredentials
-  priv mut server_change : ServerChange?
+  mut credentials : VoiceCredentials
+  mut server_change : ServerChange?
   /// Broadcast after every write to the fields below, which the background
   /// tasks and `wait_ready`/`stop` wait on. Write them only through the
   /// setters next to `VoiceConnection::changed` so no change misses a waiter.
-  priv state_changed : @cond_var.Cond
-  priv mut gateway : VoiceGateway?
-  priv mut udp : &VoiceUdp?
-  priv mut cipher : TransportCipher?
-  priv mut ssrc : UInt32?
-  priv mut state_ : VoiceConnectionState
-  priv mut failure : VoiceError?
-  priv mut closing : Bool
-  priv mut torn_down : Bool
-  priv mut session_generation : Int32
-  priv mut playback_generation : Int32
-  priv mut playback_stop : Ref[Bool]?
+  state_changed : @cond_var.Cond
+  mut gateway : VoiceGateway?
+  mut udp : &VoiceUdp?
+  mut cipher : TransportCipher?
+  mut ssrc : UInt32?
+  mut state_ : VoiceConnectionState
+  mut failure : VoiceError?
+  mut closing : Bool
+  mut torn_down : Bool
+  mut session_generation : Int32
+  mut playback_generation : Int32
+  mut playback_stop : Ref[Bool]?
 }
 
 ///|

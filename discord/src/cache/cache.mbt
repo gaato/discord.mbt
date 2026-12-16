@@ -4,15 +4,15 @@
 /// Guilds, channels, roles, members, users, and voice states are enabled by
 /// default. Presences and messages are opt-in because they are high-churn and
 /// can dominate memory use on larger bots.
-pub struct CacheResources {
-  priv guilds_ : Bool
-  priv channels_ : Bool
-  priv roles_ : Bool
-  priv members_ : Bool
-  priv users_ : Bool
-  priv voice_states_ : Bool
-  priv presences_ : Bool
-  priv messages_ : Bool
+struct CacheResources {
+  guilds_ : Bool
+  channels_ : Bool
+  roles_ : Bool
+  members_ : Bool
+  users_ : Bool
+  voice_states_ : Bool
+  presences_ : Bool
+  messages_ : Bool
 }
 
 ///|
@@ -74,9 +74,9 @@ pub fn CacheResources::default() -> CacheResources {
 /// are fixed when an entry is written and are never extended by reads; expiry
 /// is enforced lazily, without background timers: every read and event first
 /// releases whatever has expired, with what it owns or holds.
-pub struct CacheLimit {
-  priv max_entries_ : Int32?
-  priv ttl_ms_ : Int64?
+struct CacheLimit {
+  max_entries_ : Int32?
+  ttl_ms_ : Int64?
 }
 
 ///|
@@ -125,17 +125,17 @@ pub fn CacheLimit::CacheLimit(
 /// lifts that bound. TTLs use fixed, non-sliding deadlines set at write time
 /// (re-storing an entry sets a new one) and are enforced lazily without
 /// background timers.
-pub struct CacheLimits {
-  priv guilds_ : CacheLimit
-  priv channels_ : CacheLimit
-  priv dm_channels_ : CacheLimit
-  priv users_ : CacheLimit
-  priv recent_users_ : CacheLimit
-  priv roles_ : CacheLimit
-  priv members_ : CacheLimit
-  priv voice_states_ : CacheLimit
-  priv presences_ : CacheLimit
-  priv messages_ : CacheLimit
+struct CacheLimits {
+  guilds_ : CacheLimit
+  channels_ : CacheLimit
+  dm_channels_ : CacheLimit
+  users_ : CacheLimit
+  recent_users_ : CacheLimit
+  roles_ : CacheLimit
+  members_ : CacheLimit
+  voice_states_ : CacheLimit
+  presences_ : CacheLimit
+  messages_ : CacheLimit
 }
 
 ///|
@@ -613,26 +613,26 @@ priv struct CachedChannel {
 /// cache's collections. Archived threads are not served: Discord stops
 /// sending their events, so the cache drops them when they are archived;
 /// fetch them over REST.
-pub struct InMemoryCache {
-  priv resources_ : CacheResources
-  priv guilds_ : TimedMap[@model.GuildId, @model.Guild]
-  priv unavailable_guilds_ : Map[@model.GuildId, Bool]
-  priv channels_ : TimedMap[@model.ChannelId, CachedChannel]
+struct InMemoryCache {
+  resources_ : CacheResources
+  guilds_ : TimedMap[@model.GuildId, @model.Guild]
+  unavailable_guilds_ : Map[@model.GuildId, Bool]
+  channels_ : TimedMap[@model.ChannelId, CachedChannel]
   // Active threads, kept while channels or messages are retained.
-  priv threads_ : Map[@model.ChannelId, ThreadEntry]
+  threads_ : Map[@model.ChannelId, ThreadEntry]
   // Channels without a guild holding cached state, in write order.
-  priv dm_channels_ : TimedMap[@model.ChannelId, Unit]
-  priv roles_ : Buckets[@model.GuildId, @model.RoleId, @model.Role]
-  priv members_ : Buckets[@model.GuildId, @model.UserId, @model.GuildMember]
-  priv users_ : UserStore
-  priv voice_states_ : Buckets[@model.GuildId, @model.UserId, @model.VoiceState]
-  priv presences_ : Buckets[
+  dm_channels_ : TimedMap[@model.ChannelId, Unit]
+  roles_ : Buckets[@model.GuildId, @model.RoleId, @model.Role]
+  members_ : Buckets[@model.GuildId, @model.UserId, @model.GuildMember]
+  users_ : UserStore
+  voice_states_ : Buckets[@model.GuildId, @model.UserId, @model.VoiceState]
+  presences_ : Buckets[
     @model.GuildId,
     @model.UserId,
     @model.PresenceUpdateEvent,
   ]
-  priv messages_ : Buckets[@model.ChannelId, @model.MessageId, @model.Message]
-  priv mut current_user_ : @model.UserId?
+  messages_ : Buckets[@model.ChannelId, @model.MessageId, @model.Message]
+  mut current_user_ : @model.UserId?
 }
 
 ///|

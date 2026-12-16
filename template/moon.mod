@@ -9,5 +9,5 @@ source = "src"
 preferred_target = "native"
 
 import {
-  "gaato/discord@0.19.2",
+  "gaato/discord@0.20.0",
 }

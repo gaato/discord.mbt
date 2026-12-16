@@ -46,6 +46,8 @@ pub(all) struct Embed {
   image : EmbedImage?
   thumbnail : EmbedThumbnail?
   video : EmbedVideo?
+  /// Receive-only metadata of a linked audio file.
+  audio : EmbedAudio?
   provider : EmbedProvider?
   author : EmbedAuthor?
   fields : Array[EmbedField]?
@@ -83,6 +85,7 @@ pub fn Embed::Embed(
     image,
     thumbnail,
     video: None,
+    audio: None,
     provider: None,
     author,
     fields: fields.map(values => values.copy()),
@@ -173,6 +176,7 @@ pub(all) enum EmbedType {
   Rich
   Image
   Video
+  Audio
   Gifv
   Article
   Link
@@ -190,6 +194,7 @@ pub fn EmbedType::to_string(self : EmbedType) -> String {
     Rich => "rich"
     Image => "image"
     Video => "video"
+    Audio => "audio"
     Gifv => "gifv"
     Article => "article"
     Link => "link"
@@ -207,6 +212,7 @@ pub fn EmbedType::from_string(value : String) -> EmbedType {
     "rich" => Rich
     "image" => Image
     "video" => Video
+    "audio" => Audio
     "gifv" => Gifv
     "article" => Article
     "link" => Link
@@ -312,6 +318,16 @@ pub(all) struct EmbedVideo {
   description : String?
   /// Embed media flags; IS_ANIMATED is bit 5.
   flags : Int32?
+}
+
+///|
+/// The media and description of an inline audio preview.
+#derive(ToJson, FromJson, Debug)
+pub(all) struct EmbedAudio {
+  url : String?
+  proxy_url : String?
+  content_type : String?
+  description : String?
 }
 
 ///|

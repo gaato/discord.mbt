@@ -18,10 +18,10 @@ priv struct IdentifyBucket {
 ///|
 /// In-process identify queue: `shard_id % max_concurrency` buckets, at most
 /// one Identify per bucket per `spacing_ms` (default 5 seconds plus margin).
-pub struct InMemoryQueue {
-  priv buckets : Array[IdentifyBucket]
-  priv spacing_ms : Int32
-  priv clock : &@hclock.Clock
+struct InMemoryQueue {
+  buckets : Array[IdentifyBucket]
+  spacing_ms : Int32
+  clock : &@hclock.Clock
 }
 
 ///|

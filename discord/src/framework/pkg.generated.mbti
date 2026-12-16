@@ -130,9 +130,7 @@ pub(all) enum DeliveryFailure {
   Uncertain
 }
 
-pub struct Framework {
-  // private fields
-}
+type Framework
 pub fn Framework::Framework(@http.Client, @model.Id[@model.ApplicationMarker], clock? : &@rt.Clock) -> Self
 pub fn Framework::autocomplete(Self, String, async (AutocompleteCtx) -> Unit) -> Self
 pub fn Framework::clock(Self) -> &@rt.Clock
@@ -198,15 +196,11 @@ pub(all) enum ModalOrigin {
   FromCommand
 }
 
-pub struct ResponseCapture {
-  // private fields
-}
+type ResponseCapture
 pub async fn ResponseCapture::get(Self) -> CapturedResponse
 pub fn ResponseCapture::try_get(Self) -> CapturedResponse? raise
 
-pub struct ResponseGate {
-  // private fields
-}
+type ResponseGate
 pub fn ResponseGate::ResponseGate(@model.InteractionType, async (@model.InteractionResponse, Array[@http.FileUpload]?) -> Unit, classify? : (Error) -> DeliveryFailure, deadline_ms? : Int32, clock? : &@rt.Clock) -> Self
 pub fn ResponseGate::capture(@model.Interaction, deadline_ms? : Int32, clock? : &@rt.Clock) -> (Self, ResponseCapture)
 pub fn ResponseGate::close_placeholder(Self) -> Unit

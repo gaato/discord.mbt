@@ -94,38 +94,38 @@ pub type Spawner = async (async () -> Unit) -> Unit
 /// Collects application declarations: commands, component and modal routes,
 /// autocomplete handlers, middleware, and failure hooks. `build` validates
 /// them into an immutable `App`.
-pub struct AppBuilder {
-  priv max_in_flight_ : Int32
-  priv max_pending_ : Int32
-  priv commands_ : Array[Declared[RegisteredCommand]]
-  priv components_ : Array[Declared[RegisteredComponent]]
-  priv modals_ : Array[Declared[RegisteredModal]]
-  priv autocompletes_ : Array[AutocompleteHandler]
-  priv middleware_ : Array[InteractionMiddleware]
-  priv mut policy_ : ErrorPolicy?
-  priv mut warn_ : (AppWarning) -> Unit
-  priv cooldown_store_ : &@cooldown.CooldownStore?
-  priv cooldown_outage_ : CooldownOutage
+struct AppBuilder {
+  max_in_flight_ : Int32
+  max_pending_ : Int32
+  commands_ : Array[Declared[RegisteredCommand]]
+  components_ : Array[Declared[RegisteredComponent]]
+  modals_ : Array[Declared[RegisteredModal]]
+  autocompletes_ : Array[AutocompleteHandler]
+  middleware_ : Array[InteractionMiddleware]
+  mut policy_ : ErrorPolicy?
+  mut warn_ : (AppWarning) -> Unit
+  cooldown_store_ : &@cooldown.CooldownStore?
+  cooldown_outage_ : CooldownOutage
 }
 
 ///|
 /// Validated, immutable application declarations shared by gateway and HTTP
 /// executors. Build one with `AppBuilder::build`; every `App` has passed
 /// validation, so executors and `attach` never see an invalid declaration.
-pub struct App {
-  priv max_in_flight_ : Int32
-  priv max_pending_ : Int32
+struct App {
+  max_in_flight_ : Int32
+  max_pending_ : Int32
   // How long a deferred interaction may wait for a handler permit; the
   // interaction token's lifetime in production, shortened by whitebox tests.
-  priv deferred_wait_ms_ : Int32
-  priv commands_ : Array[RegisteredCommand]
-  priv components_ : Array[RegisteredComponent]
-  priv modals_ : Array[RegisteredModal]
-  priv autocompletes_ : Array[AutocompleteHandler]
-  priv middleware_ : Array[InteractionMiddleware]
-  priv policy_ : ErrorPolicy?
-  priv warn_ : (AppWarning) -> Unit
-  priv cooldowns_ : Cooldowns
+  deferred_wait_ms_ : Int32
+  commands_ : Array[RegisteredCommand]
+  components_ : Array[RegisteredComponent]
+  modals_ : Array[RegisteredModal]
+  autocompletes_ : Array[AutocompleteHandler]
+  middleware_ : Array[InteractionMiddleware]
+  policy_ : ErrorPolicy?
+  warn_ : (AppWarning) -> Unit
+  cooldowns_ : Cooldowns
 }
 
 ///|

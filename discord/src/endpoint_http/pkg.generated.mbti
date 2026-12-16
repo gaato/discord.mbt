@@ -15,9 +15,7 @@ pub async fn serve_interactions(@async.TaskGroup, @app.App, addr~ : String, publ
 // Errors
 
 // Types and methods
-pub struct InteractionsServer {
-  // private fields
-}
+type InteractionsServer
 pub fn InteractionsServer::addr(Self) -> String
 pub async fn InteractionsServer::close(Self) -> Unit noraise
 

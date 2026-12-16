@@ -12,9 +12,9 @@ pub(all) enum InteractionTarget {
 ///|
 /// Read-only context handed to interaction middleware, before any initial
 /// response has been sent.
-pub struct InteractionCtx {
-  priv target_ : InteractionTarget
-  priv raw_ : FailureRaw
+struct InteractionCtx {
+  target_ : InteractionTarget
+  raw_ : FailureRaw
 }
 
 ///|

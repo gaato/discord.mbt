@@ -1,49 +1,49 @@
 ///|
 /// An emoji id and its guild id bound to the REST client that operates on it.
-pub struct EmojiRef {
-  priv client : Client
-  priv guild_id : @model.GuildId
-  priv emoji_id : @model.EmojiId
+struct EmojiRef {
+  client : Client
+  guild_id : @model.GuildId
+  emoji_id : @model.EmojiId
 }
 
 ///|
 /// A sticker id and its guild id bound to the REST client that operates on it.
-pub struct StickerRef {
-  priv client : Client
-  priv guild_id : @model.GuildId
-  priv sticker_id : @model.StickerId
+struct StickerRef {
+  client : Client
+  guild_id : @model.GuildId
+  sticker_id : @model.StickerId
 }
 
 ///|
 /// A sound id and its guild id bound to the REST client that operates on it.
-pub struct SoundboardSoundRef {
-  priv client : Client
-  priv guild_id : @model.GuildId
-  priv sound_id : @model.SoundboardSoundId
+struct SoundboardSoundRef {
+  client : Client
+  guild_id : @model.GuildId
+  sound_id : @model.SoundboardSoundId
 }
 
 ///|
 /// A scheduled event id and its guild id bound to the REST client.
-pub struct ScheduledEventRef {
-  priv client : Client
-  priv guild_id : @model.GuildId
-  priv event_id : @model.ScheduledEventId
+struct ScheduledEventRef {
+  client : Client
+  guild_id : @model.GuildId
+  event_id : @model.ScheduledEventId
 }
 
 ///|
 /// An auto-moderation rule id and its guild id bound to the REST client.
-pub struct AutoModerationRuleRef {
-  priv client : Client
-  priv guild_id : @model.GuildId
-  priv rule_id : @model.AutoModerationRuleId
+struct AutoModerationRuleRef {
+  client : Client
+  guild_id : @model.GuildId
+  rule_id : @model.AutoModerationRuleId
 }
 
 ///|
 /// A template code and its guild id bound to the REST client.
-pub struct TemplateRef {
-  priv client : Client
-  priv guild_id : @model.GuildId
-  priv code : String
+struct TemplateRef {
+  client : Client
+  guild_id : @model.GuildId
+  code : String
 }
 
 ///|

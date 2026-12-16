@@ -1,13 +1,13 @@
 ///|
 /// A declarative initial message response returned by an immediate handler.
-pub struct InitialResponse {
-  priv content_ : String?
-  priv embeds_ : Array[@model.Embed]?
-  priv components_ : Array[@model.Component]?
-  priv files_ : Array[@dhttp.FileUpload]?
-  priv allowed_mentions_ : @model.AllowedMentions?
-  priv poll_ : @model.PollCreateRequest?
-  priv ephemeral_ : Bool
+struct InitialResponse {
+  content_ : String?
+  embeds_ : Array[@model.Embed]?
+  components_ : Array[@model.Component]?
+  files_ : Array[@dhttp.FileUpload]?
+  allowed_mentions_ : @model.AllowedMentions?
+  poll_ : @model.PollCreateRequest?
+  ephemeral_ : Bool
 }
 
 ///|
@@ -112,15 +112,15 @@ async fn CommandReply::send(
 /// An `UPDATE_MESSAGE` callback: edits the message that hosts the component
 /// (or, for a modal, the message whose component opened it). Omitted fields
 /// keep their current value.
-pub struct MessageUpdate {
-  priv content_ : String?
-  priv clear_content_ : Bool
-  priv embeds_ : Array[@model.Embed]?
-  priv components_ : Array[@model.Component]?
-  priv allowed_mentions_ : @model.AllowedMentions?
-  priv files_ : Array[@dhttp.FileUpload]?
-  priv keep_attachments_ : Array[@model.AttachmentRequest]?
-  priv poll_ : @model.PollCreateRequest?
+struct MessageUpdate {
+  content_ : String?
+  clear_content_ : Bool
+  embeds_ : Array[@model.Embed]?
+  components_ : Array[@model.Component]?
+  allowed_mentions_ : @model.AllowedMentions?
+  files_ : Array[@dhttp.FileUpload]?
+  keep_attachments_ : Array[@model.AttachmentRequest]?
+  poll_ : @model.PollCreateRequest?
 }
 
 ///|

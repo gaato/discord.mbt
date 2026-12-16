@@ -23,34 +23,26 @@ pub(all) suberror CoordinatorError {
 }
 
 // Types and methods
-pub struct Coordinator {
-  // private fields
-}
+type Coordinator
 pub fn Coordinator::addr(Self) -> String
 pub async fn Coordinator::close(Self) -> Unit noraise
 pub async fn Coordinator::serve(@async.TaskGroup, addr~ : String, max_concurrency? : Int32, identify_spacing_ms? : Int32, global_limit? : Int32) -> Self
 
-pub struct RemoteCooldownStore {
-  // private fields
-}
+type RemoteCooldownStore
 pub fn RemoteCooldownStore::close(Self) -> Unit
 pub async fn RemoteCooldownStore::connect(String, timeout_ms? : Int32) -> Self
 pub async fn RemoteCooldownStore::ping(Self) -> Unit
 pub async fn RemoteCooldownStore::try_acquire(Self, String, window_ms~ : Int64) -> @cooldown.CooldownDecision
 pub impl @cooldown.CooldownStore for RemoteCooldownStore
 
-pub struct RemoteIdentifyQueue {
-  // private fields
-}
+type RemoteIdentifyQueue
 pub fn RemoteIdentifyQueue::close(Self) -> Unit
 pub async fn RemoteIdentifyQueue::connect(String) -> Self
 pub async fn RemoteIdentifyQueue::ping(Self) -> Unit
 pub async fn RemoteIdentifyQueue::wait_for_identify(Self, Int32) -> Unit
 pub impl @queue.IdentifyQueue for RemoteIdentifyQueue
 
-pub struct RemoteRateLimiter {
-  // private fields
-}
+type RemoteRateLimiter
 pub async fn RemoteRateLimiter::acquire(Self, String, global_exempt~ : Bool) -> @client.Admission
 pub fn RemoteRateLimiter::close(Self) -> Unit
 pub async fn RemoteRateLimiter::connect(String) -> Self

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The MoonBit gates that depend on the toolchain version: type checks, format,
 # and the test suites of every workspace member. CI (ci.yml) runs them on the
-# pinned toolchain and the canary (canary.yml) on the latest and nightly ones,
+# pinned toolchain and the canary (canary.yml) on latest, 1.0-rc and nightly,
 # both through this script, so the canary cannot drift from what CI checks.
 #
 # Usage: scripts/gates.sh [check|native|js|wasm|dave|all] [ARGS...]

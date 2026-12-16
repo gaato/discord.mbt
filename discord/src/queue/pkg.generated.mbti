@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct InMemoryQueue {
-  // private fields
-}
+type InMemoryQueue
 pub fn InMemoryQueue::InMemoryQueue(max_concurrency? : Int32, spacing_ms? : Int32, clock? : &@rt.Clock) -> Self
 pub async fn InMemoryQueue::wait_for_identify(Self, Int32) -> Unit
 pub impl IdentifyQueue for InMemoryQueue

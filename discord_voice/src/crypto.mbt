@@ -124,10 +124,10 @@ fn make_nonce(mode : EncryptionMode, suffix : Bytes) -> Bytes {
 /// 2^32 packets `seal` raises `NonceExhausted` instead of reusing a nonce.
 /// Receivers reconstruct nonces from the packet suffix and need no counter.
 #doc(hidden)
-pub struct TransportCipher {
-  priv mode : EncryptionMode
-  priv secret_key : Bytes
-  priv mut counter : UInt64
+struct TransportCipher {
+  mode : EncryptionMode
+  secret_key : Bytes
+  mut counter : UInt64
 }
 
 ///|

@@ -1,18 +1,18 @@
 ///|
 /// Gateway-only services passed to event and service handlers after READY.
 #warnings("-unused_field")
-pub struct GatewayCtx {
-  priv app_ : @app.AppCtx
-  priv mut ready_ : @model.Ready
-  priv intents_ : @model.Intents
-  priv shard_ : @gateway.Shard
-  priv shards_ : Array[@gateway.Shard]
-  priv shard_routes_ : Map[Int32, @gateway.Shard]
-  priv shard_count_ : Int32
-  priv cache_ : @cache.InMemoryCache?
-  priv framework_ : @framework.Framework
-  priv collector_ : EventCollector
-  priv intake_ : @app.HandlerIntake
+struct GatewayCtx {
+  app_ : @app.AppCtx
+  mut ready_ : @model.Ready
+  intents_ : @model.Intents
+  shard_ : @gateway.Shard
+  shards_ : Array[@gateway.Shard]
+  shard_routes_ : Map[Int32, @gateway.Shard]
+  shard_count_ : Int32
+  cache_ : @cache.InMemoryCache?
+  framework_ : @framework.Framework
+  collector_ : EventCollector
+  intake_ : @app.HandlerIntake
 }
 
 ///|

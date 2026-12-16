@@ -36,11 +36,11 @@ pub(all) suberror AllowedMentionsError {
 /// conflict. The stored arrays are copied during construction to preserve that
 /// invariant if callers later mutate their input arrays.
 #derive(Debug)
-pub struct AllowedMentions {
-  priv parse : Array[AllowedMentionType]?
-  priv roles : Array[RoleId]?
-  priv users : Array[UserId]?
-  priv replied_user : Bool?
+struct AllowedMentions {
+  parse : Array[AllowedMentionType]?
+  roles : Array[RoleId]?
+  users : Array[UserId]?
+  replied_user : Bool?
 }
 
 ///|

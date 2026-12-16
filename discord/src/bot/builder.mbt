@@ -23,8 +23,8 @@ pub(all) suberror BotConfigError {
 /// event handlers, event middleware, services, the cache, and observers.
 /// `build()` validates it into a `Bot` that can run. Like `AppBuilder`,
 /// registering more on the builder afterwards does not change a built `Bot`.
-pub struct BotBuilder {
-  priv core : BotCore
+struct BotBuilder {
+  core : BotCore
 }
 
 ///|
@@ -254,9 +254,9 @@ pub fn BotBuilder::build(self : BotBuilder) -> Bot raise BotConfigError {
 ///|
 /// A validated gateway bot, built by `BotBuilder::build`. Its configuration
 /// and registrations are fixed; `run` connects it.
-pub struct Bot {
-  priv core : BotCore
-  priv running_ : Ref[Bool]
+struct Bot {
+  core : BotCore
+  running_ : Ref[Bool]
 }
 
 ///|

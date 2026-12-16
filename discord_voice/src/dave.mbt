@@ -51,7 +51,7 @@ enum DaveWelcomeOutcome {
 /// The private seam between gateway orchestration and the official libdave
 /// wrapper. Keeping this package-private lets white-box tests model protocol
 /// outcomes without making an alternate crypto provider part of the API.
-trait DaveBackend {
+priv trait DaveBackend {
   fn protocol_version(Self) -> Int32
   fn reinitialize(Self, protocol_version~ : Int32) -> Unit raise DaveError
   fn reset(Self) -> Unit raise DaveError
@@ -371,13 +371,13 @@ impl DaveBackend for LibdaveBackend with fn decrypt_opus(self, user_id~, frame) 
 ///|
 /// DAVE gateway/MLS orchestration. Networking remains outside this type.
 #doc(hidden)
-pub struct DaveMachine {
-  priv backend : &DaveBackend
-  priv self_user_id : UInt64
-  priv connected_roster : Set[UInt64]
-  priv mls_roster : Set[UInt64]
-  priv pending : Map[Int32, Int32]
-  priv mut latest_prepared_version : Int32
+struct DaveMachine {
+  backend : &DaveBackend
+  self_user_id : UInt64
+  connected_roster : Set[UInt64]
+  mls_roster : Set[UInt64]
+  pending : Map[Int32, Int32]
+  mut latest_prepared_version : Int32
 }
 
 ///|

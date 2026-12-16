@@ -7,18 +7,18 @@ pub(all) suberror ArgsDecodeError {
 
 ///|
 /// One typed command option, combining its registration definition and reader.
-pub struct Arg[A] {
-  priv definition : @model.CommandOption
-  priv read : (CommandOptions) -> A raise
-  priv suggest : SuggestHandler?
+struct Arg[A] {
+  definition : @model.CommandOption
+  read : (CommandOptions) -> A raise
+  suggest : SuggestHandler?
 }
 
 ///|
 /// A typed collection of command options used for registration and decoding.
-pub struct Args[A] {
-  priv definitions_ : Array[@model.CommandOption]
-  priv decode_ : (CommandOptions) -> A raise
-  priv suggests_ : Array[SuggestHandler]
+struct Args[A] {
+  definitions_ : Array[@model.CommandOption]
+  decode_ : (CommandOptions) -> A raise
+  suggests_ : Array[SuggestHandler]
 }
 
 ///|

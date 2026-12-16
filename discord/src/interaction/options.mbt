@@ -15,10 +15,10 @@ pub(all) suberror OptionError {
 /// accessors see only the leaf options. Required accessors raise
 /// `OptionError`; `_opt` variants return `None` when the option is absent
 /// but still raise if a present option has an unexpected shape.
-pub struct CommandOptions {
-  priv path : Array[String]
-  priv leaves : Map[String, @model.CommandDataOption]
-  priv resolved : @model.ResolvedData?
+struct CommandOptions {
+  path : Array[String]
+  leaves : Map[String, @model.CommandDataOption]
+  resolved : @model.ResolvedData?
 }
 
 ///|

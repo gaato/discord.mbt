@@ -68,11 +68,11 @@ fn validate_initial_protocol_version(
 /// The native handle is owned by this value and released by a finalizer. A
 /// copied `Session` aliases the same mutable native session, so calls on the
 /// same session must be serialized by the application.
-pub struct Session {
-  priv raw : @ffi.RawSession
-  priv self_user_id : Ref[UInt64]
-  priv has_group_context : Ref[Bool]
-  priv has_external_sender : Ref[Bool]
+struct Session {
+  raw : @ffi.RawSession
+  self_user_id : Ref[UInt64]
+  has_group_context : Ref[Bool]
+  has_external_sender : Ref[Bool]
 }
 
 ///|
@@ -81,8 +81,8 @@ pub struct Session {
 /// Installing a ratchet into an encryptor or decryptor copies its native key
 /// state. The `KeyRatchet` therefore remains independently owned and may be
 /// collected after installation.
-pub struct KeyRatchet {
-  priv raw : @ffi.RawKeyRatchet
+struct KeyRatchet {
+  raw : @ffi.RawKeyRatchet
 }
 
 ///|

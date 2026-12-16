@@ -6,19 +6,8 @@ import {
   "gaato/spin-discord/gen/interface/wasi/http/incoming-handler",
 }
 
-// The Wasm build is a core module that wasm-tools embeds into the Spin
-// component, which exports the entries below.
 pkgtype(kind: "foreign_library")
 
 options(
-  link: {
-    "wasm": {
-      "export-memory-name": "memory",
-      "heap-start-address": 16,
-      "exports": [
-        "mbt_ffi_cabi_realloc:cabi_realloc",
-        "wasmExportHandle:wasi:http/incoming-handler@0.2.6#handle",
-      ],
-    },
-  },
+  link: { "wasm": { "export-memory-name": "memory", "heap-start-address": 16 } },
 )

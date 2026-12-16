@@ -1,8 +1,8 @@
 ///|
 /// A typed projection from the general gateway event enum.
-pub struct EventType[T] {
-  priv kind_ : @model.EventKind
-  priv project_ : (@model.Event) -> T?
+struct EventType[T] {
+  kind_ : @model.EventKind
+  project_ : (@model.Event) -> T?
 }
 
 ///|

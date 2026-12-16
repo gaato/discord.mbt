@@ -21,17 +21,17 @@ pub(all) enum VoiceGatewayEvent {
 /// Voice gateway v8 driver. The caller-owned task group controls its
 /// lifetime; cancelling the group tears down connection and heartbeat tasks.
 #doc(hidden)
-pub struct VoiceGateway {
-  priv events : @aqueue.Queue[VoiceGatewayEvent]
-  priv send_gate : @async.Semaphore
-  priv mut transport : &VoiceTransport?
-  priv mut state_ : VoiceGatewayState
-  priv mut latency : Int64?
-  priv mut closing : Bool
-  priv mut has_session : Bool
-  priv mut last_seq : Int32
-  priv mut runner : @async.Task[Unit]?
-  priv telemetry_ : (VoiceGatewayEvent) -> Unit
+struct VoiceGateway {
+  events : @aqueue.Queue[VoiceGatewayEvent]
+  send_gate : @async.Semaphore
+  mut transport : &VoiceTransport?
+  mut state_ : VoiceGatewayState
+  mut latency : Int64?
+  mut closing : Bool
+  mut has_session : Bool
+  mut last_seq : Int32
+  mut runner : @async.Task[Unit]?
+  telemetry_ : (VoiceGatewayEvent) -> Unit
 }
 
 ///|

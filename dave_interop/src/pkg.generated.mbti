@@ -16,9 +16,7 @@ pub struct SignedProposal {
   reference : Bytes
 }
 
-pub struct VoiceServer {
-  // private fields
-}
+type VoiceServer
 pub fn VoiceServer::add(Self, epoch~ : UInt64, Bytes) -> SignedProposal
 pub fn VoiceServer::external_sender(Self) -> Bytes
 pub fn VoiceServer::new(group_id~ : UInt64) -> Self raise

@@ -96,9 +96,7 @@ pub(all) suberror ModalShowError {
 }
 
 // Types and methods
-pub struct App {
-  // private fields
-}
+type App
 pub fn App::attach(Self, @framework.Framework, client~ : @http.Client, application_id~ : @model.Id[@model.ApplicationMarker], waiter? : async (String, @model.Id[@model.UserMarker]?, Int32?) -> @framework.ComponentCtx?, latency_ms? : () -> Int64?, intake? : HandlerIntake) -> AppCtx
 pub async fn App::plan_commands(Self, @http.Client, @model.Id[@model.ApplicationMarker], scope~ : CommandScope, unowned? : @framework.UnownedCommands) -> CommandPlan
 pub async fn App::report_failure(Self, FailureOrigin, Error) -> Unit
@@ -107,9 +105,7 @@ pub fn App::spawner(Self, @async.TaskGroup, intake? : HandlerIntake) -> async (a
 pub async fn App::sync_commands(Self, @http.Client, @model.Id[@model.ApplicationMarker], scope~ : CommandScope, unowned? : @framework.UnownedCommands) -> SyncReport
 pub fn App::warn(Self, AppWarning) -> Unit
 
-pub struct AppBuilder {
-  // private fields
-}
+type AppBuilder
 pub fn AppBuilder::AppBuilder(max_in_flight? : Int32, max_pending? : Int32, cooldown_store? : &@cooldown.CooldownStore, cooldown_outage? : CooldownOutage) -> Self
 pub fn AppBuilder::autocomplete(Self, String, async (@framework.AutocompleteCtx) -> Unit) -> Unit
 pub fn AppBuilder::build(Self) -> App raise AppConfigError
@@ -129,9 +125,7 @@ pub fn AppBuilder::on_warn(Self, (AppWarning) -> Unit) -> Unit
 #callsite(autofill(loc))
 pub fn AppBuilder::register(Self, RegisteredCommand, loc~ : SourceLoc) -> Unit
 
-pub struct AppCtx {
-  // private fields
-}
+type AppCtx
 pub fn AppCtx::application_id(Self) -> @model.Id[@model.ApplicationMarker]
 pub fn AppCtx::application_ref(Self) -> @http.ApplicationRef
 pub fn AppCtx::http(Self) -> @http.Client
@@ -160,9 +154,7 @@ pub(all) enum AppWarning {
 pub fn AppWarning::to_string(Self) -> String
 pub impl Show for AppWarning
 
-pub struct CheckCtx {
-  // private fields
-}
+type CheckCtx
 pub fn CheckCtx::app(Self) -> AppCtx
 pub fn CheckCtx::guild_id(Self) -> @model.Id[@model.GuildMarker]?
 pub fn CheckCtx::guild_scope(Self) -> @framework.GuildInvocation raise HandlerError
@@ -170,9 +162,7 @@ pub fn CheckCtx::interaction(Self) -> @model.Interaction
 pub fn CheckCtx::scope(Self) -> @framework.InvocationScope
 pub fn CheckCtx::user(Self) -> @model.User
 
-pub struct Command[A] {
-  // private fields
-}
+type Command[A]
 pub fn[A] Command::check(Self[A], async (CheckCtx) -> Bool) -> Self[A]
 pub fn[A] Command::cooldown(Self[A], seconds~ : Int32, bucket? : CooldownBucket) -> Self[A]
 pub fn[A] Command::erase(Self[A]) -> RegisteredCommand
@@ -197,9 +187,7 @@ pub(all) enum CommandScope {
   Guilds(Array[@model.Id[@model.GuildMarker]])
 }
 
-pub struct ComponentDeferredCtx {
-  // private fields
-}
+type ComponentDeferredCtx
 pub fn ComponentDeferredCtx::app(Self) -> AppCtx
 pub fn ComponentDeferredCtx::custom_id(Self) -> String
 pub async fn ComponentDeferredCtx::delete_followup(Self, @model.Id[@model.MessageMarker]) -> Unit
@@ -229,9 +217,7 @@ pub(all) enum ComponentHandler[A] {
   Raw(async (@framework.ComponentCtx) -> Unit)
 }
 
-pub struct ComponentImmediateCtx {
-  // private fields
-}
+type ComponentImmediateCtx
 pub fn ComponentImmediateCtx::app(Self) -> AppCtx
 pub fn ComponentImmediateCtx::custom_id(Self) -> String
 pub fn ComponentImmediateCtx::guild_id(Self) -> @model.Id[@model.GuildMarker]?
@@ -255,9 +241,7 @@ pub(all) enum ComponentReply {
 pub fn ComponentReply::message(content? : String, embeds? : Array[@model.Embed], components? : Array[@model.Component], files? : Array[@http.FileUpload], allowed_mentions? : @model.AllowedMentions, poll? : @model.PollCreateRequest, ephemeral? : Bool) -> Self
 pub fn ComponentReply::update_message(content? : String, clear_content? : Bool, embeds? : Array[@model.Embed], components? : Array[@model.Component], allowed_mentions? : @model.AllowedMentions, files? : Array[@http.FileUpload], keep_attachments? : Array[@model.AttachmentRequest], poll? : @model.PollCreateRequest) -> Self
 
-pub struct ComponentRoute[A] {
-  // private fields
-}
+type ComponentRoute[A]
 pub fn[A] ComponentRoute::custom_id(Self[A], A) -> String raise CustomIdError
 pub fn[A] ComponentRoute::decode(Self[A], String) -> A raise HandlerError
 
@@ -274,9 +258,7 @@ pub(all) enum CooldownOutage {
   Refuse
 }
 
-pub struct CustomIdCodec[A] {
-  // private fields
-}
+type CustomIdCodec[A]
 pub fn[A] CustomIdCodec::custom(encode~ : (A) -> String, decode~ : (String) -> A raise) -> Self[A]
 pub fn[A] CustomIdCodec::decode(Self[A], String) -> A raise HandlerError
 pub fn[A] CustomIdCodec::encode(Self[A], A) -> String raise CustomIdError
@@ -287,9 +269,7 @@ pub fn CustomIdCodec::string() -> Self[String]
 pub fn CustomIdCodec::unit() -> Self[Unit]
 pub fn[A, B] CustomIdCodec::zip(Self[A], Self[B]) -> Self[(A, B)]
 
-pub struct DeferredCtx {
-  // private fields
-}
+type DeferredCtx
 pub fn DeferredCtx::app(Self) -> AppCtx
 pub async fn DeferredCtx::delete_followup(Self, @model.Id[@model.MessageMarker]) -> Unit
 pub async fn DeferredCtx::delete_original(Self) -> Unit
@@ -306,9 +286,7 @@ pub fn DeferredCtx::scope(Self) -> @framework.InvocationScope
 pub fn DeferredCtx::user(Self) -> @model.User
 pub async fn[A] DeferredCtx::wait_for_component(Self, ComponentRoute[A], A, from? : WaitFrom, timeout_ms? : Int32) -> @framework.ComponentCtx?
 
-pub struct FailureCtx {
-  // private fields
-}
+type FailureCtx
 pub fn FailureCtx::interaction(Self) -> @model.Interaction?
 pub fn FailureCtx::origin(Self) -> FailureOrigin
 pub fn FailureCtx::raw(Self) -> FailureRaw?
@@ -333,16 +311,12 @@ pub(all) enum FailureRaw {
   RawModal(@framework.ModalCtx)
 }
 
-pub struct HandlerIntake {
-  // private fields
-}
+type HandlerIntake
 pub fn HandlerIntake::HandlerIntake() -> Self
 pub fn HandlerIntake::close(Self) -> Unit
 pub fn HandlerIntake::is_open(Self) -> Bool
 
-pub struct ImmediateCtx {
-  // private fields
-}
+type ImmediateCtx
 pub fn ImmediateCtx::app(Self) -> AppCtx
 pub fn ImmediateCtx::guild_id(Self) -> @model.Id[@model.GuildMarker]?
 pub fn ImmediateCtx::guild_scope(Self) -> @framework.GuildInvocation raise HandlerError
@@ -352,13 +326,9 @@ pub fn ImmediateCtx::scope(Self) -> @framework.InvocationScope
 pub fn ImmediateCtx::unchecked_raw(Self) -> @framework.CommandCtx
 pub fn ImmediateCtx::user(Self) -> @model.User
 
-pub struct InitialResponse {
-  // private fields
-}
+type InitialResponse
 
-pub struct InteractionCtx {
-  // private fields
-}
+type InteractionCtx
 pub fn InteractionCtx::guild_id(Self) -> @model.Id[@model.GuildMarker]?
 pub fn InteractionCtx::guild_scope(Self) -> @framework.GuildInvocation raise HandlerError
 pub fn InteractionCtx::interaction(Self) -> @model.Interaction
@@ -367,9 +337,7 @@ pub fn InteractionCtx::scope(Self) -> @framework.InvocationScope
 pub fn InteractionCtx::target(Self) -> InteractionTarget
 pub fn InteractionCtx::user(Self) -> @model.User
 
-pub struct InteractionEndpoint {
-  // private fields
-}
+type InteractionEndpoint
 pub async fn InteractionEndpoint::handle(Self, @json.Json, deadline_ms? : Int32) -> @json.Json?
 pub async fn InteractionEndpoint::handle_interaction(Self, @model.Interaction, deadline_ms? : Int32) -> InteractionOutcome
 pub async fn InteractionEndpoint::handle_signed_http(Self, InteractionHttpRequest, @verify.InteractionVerifier, deadline_ms? : Int32) -> InteractionHttpResponse
@@ -416,19 +384,13 @@ pub(all) enum InteractionTarget {
   Modal(custom_id~ : String)
 }
 
-pub struct MessageUpdate {
-  // private fields
-}
+type MessageUpdate
 pub fn MessageUpdate::MessageUpdate(content? : String, clear_content? : Bool, embeds? : Array[@model.Embed], components? : Array[@model.Component], allowed_mentions? : @model.AllowedMentions, files? : Array[@http.FileUpload], keep_attachments? : Array[@model.AttachmentRequest], poll? : @model.PollCreateRequest) -> Self
 
-pub struct Modal[S, A] {
-  // private fields
-}
+type Modal[S, A]
 pub fn[S, A] Modal::show(Self[S, A], S, values? : Map[String, String]) -> ModalHandle raise ModalShowError
 
-pub struct ModalDeferredCtx {
-  // private fields
-}
+type ModalDeferredCtx
 pub fn ModalDeferredCtx::app(Self) -> AppCtx
 pub async fn ModalDeferredCtx::delete_followup(Self, @model.Id[@model.MessageMarker]) -> Unit
 pub async fn ModalDeferredCtx::delete_original(Self) -> Unit
@@ -446,17 +408,13 @@ pub fn ModalDeferredCtx::scope(Self) -> @framework.InvocationScope
 pub fn ModalDeferredCtx::user(Self) -> @model.User
 pub async fn[A] ModalDeferredCtx::wait_for_component(Self, ComponentRoute[A], A, from? : WaitFrom, timeout_ms? : Int32) -> @framework.ComponentCtx?
 
-pub struct ModalField[A] {
-  // private fields
-}
+type ModalField[A]
 pub fn[A, B] ModalField::map(Self[A], (A) -> B) -> Self[B]
 pub fn[A] ModalField::optional(Self[A]) -> Self[A?]
 pub fn[A] ModalField::validate(Self[A], (A) -> String?) -> Self[A]
 pub fn[A] ModalField::with_default(Self[A], A) -> Self[A]
 
-pub struct ModalFields[A] {
-  // private fields
-}
+type ModalFields[A]
 pub fn[A, B] ModalFields::map(Self[A], (A) -> B) -> Self[B]
 pub fn[A, Z] ModalFields::map1(ModalField[A], (A) -> Z) -> Self[Z]
 pub fn[A, B, Z] ModalFields::map2(ModalField[A], ModalField[B], (A, B) -> Z) -> Self[Z]
@@ -466,13 +424,9 @@ pub fn[A, B, C, D, E, Z] ModalFields::map5(ModalField[A], ModalField[B], ModalFi
 pub fn[A] ModalFields::of(ModalField[A]) -> Self[A]
 pub fn[A, B] ModalFields::zip(Self[A], Self[B]) -> Self[(A, B)]
 
-pub struct ModalHandle {
-  // private fields
-}
+type ModalHandle
 
-pub struct ModalImmediateCtx {
-  // private fields
-}
+type ModalImmediateCtx
 pub fn ModalImmediateCtx::app(Self) -> AppCtx
 pub fn ModalImmediateCtx::guild_id(Self) -> @model.Id[@model.GuildMarker]?
 pub fn ModalImmediateCtx::guild_scope(Self) -> @framework.GuildInvocation raise HandlerError
@@ -497,9 +451,7 @@ pub(all) enum ModalSubmitHandler[S, A] {
   Raw(async (@framework.ModalCtx) -> Unit)
 }
 
-pub struct RegisteredCommand {
-  // private fields
-}
+type RegisteredCommand
 pub fn RegisteredCommand::name(Self) -> String
 
 pub(all) enum RestAccess {
@@ -507,9 +459,7 @@ pub(all) enum RestAccess {
   Client(@http.Client)
 }
 
-pub struct SlashChild {
-  // private fields
-}
+type SlashChild
 
 #derive(@debug.Debug)
 pub(all) struct SyncReport {

@@ -68,6 +68,7 @@ fn LimitChecker::message_component(
     | MentionableSelect(select)
     | ChannelSelect(select) =>
       self.select_component(path, select, string_select=false)
+    TextDisplay(display) => self.text_display(path, display)
     Section(section) => {
       self.count(
         "\{path}.components",
@@ -114,6 +115,16 @@ fn LimitChecker::message_component(
     _ => ()
   }
   total
+}
+
+///|
+/// Text Display has the same content bound in messages and modals.
+fn LimitChecker::text_display(
+  self : LimitChecker,
+  path : String,
+  display : TextDisplay,
+) -> Unit {
+  self.text("\{path}.content", Some(display.content), max=4000)
 }
 
 ///|

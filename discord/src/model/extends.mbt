@@ -274,6 +274,9 @@ pub extend DefaultReaction with ToJson::{to_json}
 pub extend Embed with ToJson::{to_json}
 
 ///|
+pub extend EmbedAudio with ToJson::{to_json}
+
+///|
 pub extend EmbedAuthor with ToJson::{to_json}
 
 ///|

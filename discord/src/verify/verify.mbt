@@ -12,8 +12,8 @@ pub(all) suberror InteractionVerifierError {
 ///
 /// Construct one verifier per application public key and reuse it across
 /// requests. The expanded Ed25519 key is immutable and safe to share.
-pub struct InteractionVerifier {
-  priv key : @ed25519.VerifyingKey
+struct InteractionVerifier {
+  key : @ed25519.VerifyingKey
 }
 
 ///|

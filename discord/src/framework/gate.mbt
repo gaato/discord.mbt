@@ -42,19 +42,19 @@ pub(all) enum DeliveryFailure {
 
 ///|
 /// A single-use interaction callback gate.
-pub struct ResponseGate {
-  priv kind : @model.InteractionType
-  priv mut state : ResponseState
-  priv sink : async (@model.InteractionResponse, Array[@dhttp.FileUpload]?) -> Unit
-  priv classify : (Error) -> DeliveryFailure
-  priv deadline_at : Int64?
+struct ResponseGate {
+  kind : @model.InteractionType
+  mut state : ResponseState
+  sink : async (@model.InteractionResponse, Array[@dhttp.FileUpload]?) -> Unit
+  classify : (Error) -> DeliveryFailure
+  deadline_at : Int64?
   // When the executor received the interaction: construction time.
-  priv received_at : Int64
-  priv mut placeholder_open : Bool
-  priv mut in_flight : Bool
-  priv settled : @cond_var.Cond
-  priv reply_lock : @async.Mutex
-  priv clock : &@hclock.Clock
+  received_at : Int64
+  mut placeholder_open : Bool
+  mut in_flight : Bool
+  settled : @cond_var.Cond
+  reply_lock : @async.Mutex
+  clock : &@hclock.Clock
 }
 
 ///|
@@ -66,8 +66,8 @@ pub(all) struct CapturedResponse {
 
 ///|
 /// The receiving side of a capture gate.
-pub struct ResponseCapture {
-  priv queue : @aqueue.Queue[CapturedResponse]
+struct ResponseCapture {
+  queue : @aqueue.Queue[CapturedResponse]
 }
 
 ///|

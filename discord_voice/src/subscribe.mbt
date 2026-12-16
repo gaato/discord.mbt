@@ -7,15 +7,15 @@ pub const DEFAULT_RECEIVE_BACKLOG : Int32 = 250
 /// A per-user stream of received audio. Streams are created with
 /// `VoiceConnection::subscribe`; read them with `next_packet`, or as an
 /// `AudioSource` (for `play` or recording) when only the Opus frames matter.
-pub struct VoiceReceiveStream {
-  priv connection : VoiceConnection
-  priv user_id : String
-  priv backlog : Int32
-  priv queue : @aqueue.Queue[ReceivedAudio]
-  priv end_after_silence_ms : Int32?
-  priv mut dropped : Int32
-  priv mut started : Bool
-  priv mut closed : Bool
+struct VoiceReceiveStream {
+  connection : VoiceConnection
+  user_id : String
+  backlog : Int32
+  queue : @aqueue.Queue[ReceivedAudio]
+  end_after_silence_ms : Int32?
+  mut dropped : Int32
+  mut started : Bool
+  mut closed : Bool
 }
 
 ///|

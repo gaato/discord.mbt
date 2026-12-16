@@ -63,7 +63,7 @@ fn defined_types(lines : Array[String]) -> Set[String] {
     for
       keyword in [
         "pub struct ", "pub(all) struct ", "pub enum ", "pub(all) enum ", "pub suberror ",
-        "pub(all) suberror ", "pub type ", "pub trait ", "pub(open) trait ",
+        "pub(all) suberror ", "pub type ", "type ", "pub trait ", "pub(open) trait ",
       ] {
       if line.has_prefix(keyword) {
         let rest = line[keyword.length():]
@@ -74,7 +74,7 @@ fn defined_types(lines : Array[String]) -> Set[String] {
           }
           name.write_char(c)
         }
-        found.add(name.to_string())
+        found.insert(name.to_string())
       }
     }
   }
@@ -233,7 +233,7 @@ fn parse_allow(text : String) -> Set[String] raise {
     if allowed.contains(key) {
       fail("duplicate allow entry: \{key}")
     }
-    allowed.add(key)
+    allowed.insert(key)
   }
   allowed
 }
@@ -260,7 +260,7 @@ fn closure_gaps(
       .replace(old="}", new="")
       .trim()
       .to_owned()
-    exported.add("@\{pkg}.\{name}")
+    exported.insert("@\{pkg}.\{name}")
     roots.push((pkg, name))
   }
   let gaps : Map[String, String] = Map([])
@@ -398,7 +398,7 @@ fn documented_reexports(sources : Array[(String, String)]) -> Set[String] {
         lines[start - 1].has_prefix("///") &&
         lines[start - 1] != "///|"
       if types > 1 && documented {
-        found.add("doc \{path}:\{start + 1}")
+        found.insert("doc \{path}:\{start + 1}")
       }
     }
   }
@@ -421,14 +421,14 @@ fn audit(
   let used : Set[String] = Set([])
   for key, via in closure_gaps(parse_interface(facade_text), packages) {
     if allowed.contains(key) {
-      used.add(key)
+      used.insert(key)
     } else {
       problems.push("facade does not export \{key} (mentioned by \{via})")
     }
   }
   for key, typ in positional_pairs(packages) {
     if allowed.contains("positional \{key}") {
-      used.add("positional \{key}")
+      used.insert("positional \{key}")
     } else {
       problems.push(
         "\{key} takes consecutive positional \{typ} arguments; label them",
@@ -437,7 +437,7 @@ fn audit(
   }
   for key in documented_reexports(sources) {
     if allowed.contains(key) {
-      used.add(key)
+      used.insert(key)
     } else {
       problems.push(
         "\{key}: a doc comment on a multi-type `pub using` replaces each type's own docs; use `//`",
@@ -529,6 +529,11 @@ async fn main {
       audit(facade, package_texts, sources, allow + "\n@app.Nothing # stale\n")
     })
     let http = package_texts.get("http").unwrap()
+    // RC2 records types with hidden fields as bare `type Name` declarations.
+    let hidden_fields = package_texts.copy()
+    hidden_fields["http"] = http +
+      "\ntype OpaqueResult\npub fn Client::result(Self) -> OpaqueResult\n"
+    must_fail(() => audit(facade, hidden_fields, sources, allow))
     let unlabeled = package_texts.copy()
     unlabeled["http"] = http +
       "\npub fn Client::swap(Self, String, String) -> Unit\n"

@@ -19,10 +19,10 @@ priv struct ReorderEntry[T] {
 /// sequence; later gaps are held until `hold_ms` elapses or eight packets are
 /// buffered.
 #doc(hidden)
-pub struct ReorderBuffer[T] {
-  priv entries : Array[ReorderEntry[T]]
-  priv mut expected : Int32?
-  priv hold_ms : Int64
+struct ReorderBuffer[T] {
+  entries : Array[ReorderEntry[T]]
+  mut expected : Int32?
+  hold_ms : Int64
 }
 
 ///|

@@ -1,8 +1,8 @@
 ///|
 /// An invite code bound to the REST client that operates on it.
-pub struct InviteRef {
-  priv client : Client
-  priv code : String
+struct InviteRef {
+  client : Client
+  code : String
 }
 
 ///|

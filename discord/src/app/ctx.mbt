@@ -3,10 +3,10 @@
 ///
 /// Executors construct these values; the public API exposes read-only
 /// accessors.
-pub struct AppCtx {
-  priv client_ : @dhttp.Client
-  priv application_id_ : @model.ApplicationId
-  priv latency_ms_ : (() -> Int64?)?
+struct AppCtx {
+  client_ : @dhttp.Client
+  application_id_ : @model.ApplicationId
+  latency_ms_ : (() -> Int64?)?
 }
 
 ///|
@@ -79,9 +79,9 @@ fn require_guild(
 
 ///|
 /// Read-only command context for handlers that return their initial response.
-pub struct ImmediateCtx {
-  priv raw_ : @framework.CommandCtx
-  priv bot_ : AppCtx
+struct ImmediateCtx {
+  raw_ : @framework.CommandCtx
+  bot_ : AppCtx
 }
 
 ///|
@@ -149,11 +149,11 @@ pub fn ImmediateCtx::unchecked_raw(
 
 ///|
 /// Command context made available after the initial deferred response.
-pub struct DeferredCtx {
-  priv raw_ : @framework.CommandCtx
-  priv bot_ : AppCtx
-  priv waiter_ : ComponentWaiter?
-  priv warn_ : (AppWarning) -> Unit
+struct DeferredCtx {
+  raw_ : @framework.CommandCtx
+  bot_ : AppCtx
+  waiter_ : ComponentWaiter?
+  warn_ : (AppWarning) -> Unit
 }
 
 ///|

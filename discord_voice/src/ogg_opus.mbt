@@ -43,14 +43,14 @@ const MAX_OGG_PACKET_BYTES : Int32 = 16_777_216
 /// Streaming Ogg packet reassembler. Feed arbitrary chunks with `push`, then
 /// pull complete packets with `next_packet`.
 #doc(hidden)
-pub struct OggPacketReader {
-  priv buffer : Array[Byte]
-  priv mut cursor : Int32
-  priv partial_packet : Array[Byte]
-  priv ready_packets : Array[Bytes]
-  priv mut ready_cursor : Int32
-  priv mut stream_serial : UInt32?
-  priv mut expected_page_sequence : UInt32?
+struct OggPacketReader {
+  buffer : Array[Byte]
+  mut cursor : Int32
+  partial_packet : Array[Byte]
+  ready_packets : Array[Bytes]
+  mut ready_cursor : Int32
+  mut stream_serial : UInt32?
+  mut expected_page_sequence : UInt32?
 }
 
 ///|
@@ -218,11 +218,11 @@ fn OggPacketReader::has_incomplete_input(self : OggPacketReader) -> Bool {
 ///|
 /// In-memory Ogg/Opus source. Opus packets must already represent 20 ms audio
 /// frames; this demuxer does not decode or resample them.
-pub struct OggOpusSource {
-  priv reader : OggPacketReader
-  priv input : &@io.BinaryReader?
-  priv channels_ : Int32
-  priv pre_skip_ : Int32
+struct OggOpusSource {
+  reader : OggPacketReader
+  input : &@io.BinaryReader?
+  channels_ : Int32
+  pre_skip_ : Int32
 }
 
 ///|
@@ -410,15 +410,15 @@ fn append_opus_packet_lacing(laces : Array[Byte], packet : Bytes) -> Unit {
 /// Pure in-memory Ogg/Opus muxer. Header pages are available immediately from
 /// `take_output`; audio pages become available as packet or lacing limits are
 /// reached, and `finish` emits the final EOS page.
-pub struct OggOpusWriter {
-  priv serial : UInt32
-  priv max_packets_per_page : Int32
-  priv mut page_sequence : UInt32
-  priv mut granule : UInt64
-  priv audio_packets : Array[Bytes]
-  priv mut audio_segments : Int32
-  priv output : Array[Byte]
-  priv mut finished : Bool
+struct OggOpusWriter {
+  serial : UInt32
+  max_packets_per_page : Int32
+  mut page_sequence : UInt32
+  mut granule : UInt64
+  audio_packets : Array[Bytes]
+  mut audio_segments : Int32
+  output : Array[Byte]
+  mut finished : Bool
 }
 
 ///|

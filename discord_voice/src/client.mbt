@@ -58,15 +58,15 @@ fn[T] pending_voice_event(event : @bot.PendingEvent[T]) -> PendingVoiceEvent[T] 
 /// `attach` it to the bot's builder, and `join` from event or service
 /// handlers. The connections run in the client's own task group, which lives
 /// as long as `run` (the service that `attach` registers).
-pub struct VoiceClient {
-  priv connections : Map[@model.GuildId, VoiceConnection]
-  priv join_gates : Map[@model.GuildId, JoinGate]
-  priv mut group : @async.TaskGroup?
-  priv started : @cond_var.Cond
+struct VoiceClient {
+  connections : Map[@model.GuildId, VoiceConnection]
+  join_gates : Map[@model.GuildId, JoinGate]
+  mut group : @async.TaskGroup?
+  started : @cond_var.Cond
   // What the connections open, and the clock they and the joins use; a
   // test replaces them.
-  priv connector_ : Ref[async (String) -> &VoiceTransport]
-  priv clock_ : Ref[&@hclock.Clock]
+  connector_ : Ref[async (String) -> &VoiceTransport]
+  clock_ : Ref[&@hclock.Clock]
 }
 
 ///|

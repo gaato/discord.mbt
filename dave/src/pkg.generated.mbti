@@ -55,9 +55,7 @@ pub(all) enum DecryptFailure {
   Unknown(code~ : Int32)
 }
 
-pub struct Decryptor {
-  // private fields
-}
+type Decryptor
 pub fn Decryptor::decrypt(Self, media_type~ : MediaType, Bytes) -> Bytes raise DaveError
 pub fn Decryptor::new() -> Self raise DaveError
 pub fn Decryptor::transition_to_key_ratchet(Self, KeyRatchet) -> Unit raise DaveError
@@ -73,9 +71,7 @@ pub(all) enum EncryptFailure {
   Unknown(code~ : Int32)
 }
 
-pub struct Encryptor {
-  // private fields
-}
+type Encryptor
 pub fn Encryptor::assign_ssrc_to_codec(Self, ssrc~ : UInt32, codec~ : Codec) -> Unit raise DaveError
 pub fn Encryptor::encrypt(Self, media_type~ : MediaType, ssrc~ : UInt32, Bytes) -> Bytes raise DaveError
 pub fn Encryptor::has_key_ratchet(Self) -> Bool
@@ -85,9 +81,7 @@ pub fn Encryptor::protocol_version(Self) -> UInt16
 pub fn Encryptor::set_key_ratchet(Self, KeyRatchet) -> Unit raise DaveError
 pub fn Encryptor::set_passthrough_mode(Self, enabled~ : Bool) -> Unit raise DaveError
 
-pub struct KeyRatchet {
-  // private fields
-}
+type KeyRatchet
 
 #derive(Eq, @debug.Debug)
 pub(all) enum MediaType {
@@ -107,9 +101,7 @@ pub(all) enum RosterChange {
   Remove(user_id~ : UInt64)
 }
 
-pub struct Session {
-  // private fields
-}
+type Session
 pub fn Session::add_recognized_user(Self, user_id~ : UInt64) -> Unit raise DaveError
 pub fn Session::current_group_pairwise_fingerprint_blocking(Self, user_id~ : UInt64) -> Bytes raise DaveError
 pub fn Session::key_package(Self) -> Bytes raise DaveError

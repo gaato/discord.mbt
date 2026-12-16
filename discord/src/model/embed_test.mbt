@@ -100,6 +100,7 @@ test "embed decodes a rich fixture with every sub-object" {
       #|      flags: None,
       #|    },
       #|  ),
+      #|  audio: None,
       #|  provider: Some({ name: Some("Discord"), url: Some("https://discord.com") }),
       #|  author: Some(
       #|    {
@@ -134,6 +135,7 @@ test "embed decodes an empty object" {
       #|  image: None,
       #|  thumbnail: None,
       #|  video: None,
+      #|  audio: None,
       #|  provider: None,
       #|  author: None,
       #|  fields: None,
@@ -157,6 +159,7 @@ test "embed encode omits absent optional fields" {
     image: None,
     thumbnail: None,
     video: None,
+    audio: None,
     provider: None,
     author: None,
     fields: None,
@@ -277,6 +280,26 @@ test "embed type string enum preserves unknown values" {
     ),
   )
   assert_eq(components.to_string(), "components")
+}
+
+///|
+test "audio link previews round trip and outbound embeds omit audio" {
+  let wire : Json = {
+    "type": "audio",
+    "audio": {
+      "url": "https://example.com/song.ogg",
+      "proxy_url": "https://proxy.example/song.ogg",
+      "content_type": "audio/ogg",
+      "description": "Song",
+    },
+  }
+  let preview : @model.Embed = @json.from_json(wire)
+  assert_true(preview.typ == Some(Audio))
+  assert_eq(preview.audio.unwrap().content_type, Some("audio/ogg"))
+  assert_eq(preview.to_json(), wire)
+  let partial : @model.Embed = @json.from_json({ "audio": {} })
+  assert_eq(partial.audio.unwrap().url, None)
+  assert_true(@model.Embed().audio is None)
 }
 
 ///|

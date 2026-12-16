@@ -272,8 +272,8 @@ async fn CoordinatorClient::request_with_retry(
 
 ///|
 /// Cross-process implementation of `IdentifyQueue`.
-pub struct RemoteIdentifyQueue {
-  priv client : CoordinatorClient
+struct RemoteIdentifyQueue {
+  client : CoordinatorClient
 }
 
 ///|
@@ -312,11 +312,11 @@ pub impl @queue.IdentifyQueue for RemoteIdentifyQueue with fn wait_for_identify(
 
 ///|
 /// Cross-process implementation of `RateLimiter`.
-pub struct RemoteRateLimiter {
-  priv acquire_client : CoordinatorClient
-  priv release_client : CoordinatorClient
-  priv leases : Map[Int64, (String, Json)]
-  priv next_admission : Ref[Int64]
+struct RemoteRateLimiter {
+  acquire_client : CoordinatorClient
+  release_client : CoordinatorClient
+  leases : Map[Int64, (String, Json)]
+  next_admission : Ref[Int64]
 }
 
 ///|
@@ -422,9 +422,9 @@ pub impl @runtime.RateLimiter for RemoteRateLimiter with fn release(
 /// `cooldown_outage` policy and warns once per outage. RemoteRateLimiter, by
 /// contrast, fails closed because avoiding Discord's 429 bans is a
 /// correctness concern. Cancellation always propagates.
-pub struct RemoteCooldownStore {
-  priv client : CoordinatorClient
-  priv timeout_ms : Int32
+struct RemoteCooldownStore {
+  client : CoordinatorClient
+  timeout_ms : Int32
 }
 
 ///|

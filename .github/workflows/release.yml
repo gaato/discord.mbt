@@ -42,7 +42,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  MOONBIT_INSTALL_VERSION: "0.10.22+124d61d05"
+  MOONBIT_INSTALL_VERSION: "1.0.0-rc2+ca74ebe6d"
 
 jobs:
   ci:
@@ -78,7 +78,7 @@ jobs:
     if: github.event_name == 'push'
     runs-on: ubuntu-26.04
     timeout-minutes: 20
-    container: ghcr.io/gaato/moonbit:0.10.22-124d61d05
+    container: ghcr.io/gaato/moonbit:1.0.0-rc2-ca74ebe6d
     environment: mooncakes
     steps:
       - name: Check out the tagged commit

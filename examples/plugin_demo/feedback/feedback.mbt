@@ -22,9 +22,9 @@ priv struct FeedbackForm {
 ///|
 /// Feature state lives in this value and is captured by the registered modal
 /// handler. Discord models remain plain data.
-pub struct FeedbackFeature {
-  priv config_ : FeedbackConfig
-  priv mut stored_ : Int32
+struct FeedbackFeature {
+  config_ : FeedbackConfig
+  mut stored_ : Int32
 }
 
 ///|

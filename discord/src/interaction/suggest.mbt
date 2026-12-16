@@ -10,9 +10,9 @@ pub(all) struct SuggestCtx {
 
 ///|
 /// The raw focused option passed to a type-erased suggestion handler.
-pub struct SuggestInput {
-  priv name_ : String
-  priv value_ : Json
+struct SuggestInput {
+  name_ : String
+  value_ : Json
 }
 
 ///|
@@ -23,11 +23,9 @@ pub fn SuggestInput::name(self : SuggestInput) -> String {
 
 ///|
 /// A type-erased autocomplete handler retained by `Args`.
-pub struct SuggestHandler {
-  priv name_ : String
-  priv run_ : async (SuggestCtx, SuggestInput) -> Array[
-    @model.CommandOptionChoice,
-  ]
+struct SuggestHandler {
+  name_ : String
+  run_ : async (SuggestCtx, SuggestInput) -> Array[@model.CommandOptionChoice]
 }
 
 ///|

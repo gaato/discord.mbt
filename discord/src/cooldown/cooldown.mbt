@@ -23,11 +23,11 @@ pub(open) trait CooldownStore {
 /// doubled since the last sweep, so memory follows the live windows however
 /// long or short they are, and at least once a minute, so a burst's expired
 /// keys do not stay once traffic returns to a few keys.
-pub struct InMemoryCooldownStore {
-  priv now_ : () -> Int64
-  priv cooldowns_ : Map[String, Int64]
-  priv mut sweep_at_ : Int32
-  priv mut swept_at_ms_ : Int64
+struct InMemoryCooldownStore {
+  now_ : () -> Int64
+  cooldowns_ : Map[String, Int64]
+  mut sweep_at_ : Int32
+  mut swept_at_ms_ : Int64
 }
 
 ///|

@@ -57,9 +57,7 @@ type DaveRosterChange
 #derive(Eq, @debug.Debug)
 type DaveWelcomeOutcome
 
-pub struct OggOpusSource {
-  // private fields
-}
+type OggOpusSource
 pub fn OggOpusSource::channels(Self) -> Int32
 pub fn OggOpusSource::from_bytes(Bytes) -> Self raise OggOpusError
 pub async fn OggOpusSource::from_reader(&@io.BinaryReader) -> Self
@@ -67,9 +65,7 @@ pub async fn OggOpusSource::next_frame(Self) -> Bytes?
 pub fn OggOpusSource::pre_skip(Self) -> Int32
 pub impl AudioSource for OggOpusSource
 
-pub struct OggOpusWriter {
-  // private fields
-}
+type OggOpusWriter
 pub fn OggOpusWriter::finish(Self) -> Unit
 pub fn OggOpusWriter::new(channels? : Int32, pre_skip? : Int32, serial? : UInt32, max_packets_per_page? : Int32) -> Self
 pub fn OggOpusWriter::take_output(Self) -> Bytes
@@ -86,9 +82,7 @@ pub(all) enum ReceivedAudio {
   Lost(count~ : Int32)
 }
 
-pub struct VoiceClient {
-  // private fields
-}
+type VoiceClient
 pub fn VoiceClient::VoiceClient(clock? : &@rt.Clock) -> Self
 pub fn VoiceClient::attach(Self, @bot.BotBuilder) -> Unit
 pub fn VoiceClient::connection(Self, @model.Id[@model.GuildMarker]) -> VoiceConnection?
@@ -96,9 +90,7 @@ pub async fn VoiceClient::join(Self, @bot.GatewayCtx, @model.Id[@model.GuildMark
 pub async fn VoiceClient::join_via(Self, VoiceGatewayPort, @model.Id[@model.GuildMarker], @model.Id[@model.ChannelMarker], self_mute? : Bool, self_deaf? : Bool, timeout_ms? : Int32, telemetry? : (VoiceTelemetry) -> Unit) -> VoiceConnection
 pub async fn VoiceClient::run(Self) -> Unit
 
-pub struct VoiceConnection {
-  // private fields
-}
+type VoiceConnection
 pub fn VoiceConnection::channel_id(Self) -> UInt64
 pub async fn VoiceConnection::disconnect(Self) -> Unit
 pub fn VoiceConnection::latency_ms(Self) -> Int64?
@@ -187,9 +179,7 @@ pub(all) enum VoiceMessage {
   Unknown(op~ : Int32)
 }
 
-pub struct VoiceReceiveStream {
-  // private fields
-}
+type VoiceReceiveStream
 pub fn VoiceReceiveStream::close(Self) -> Unit
 pub async fn VoiceReceiveStream::next_frame(Self) -> Bytes?
 pub async fn VoiceReceiveStream::next_packet(Self) -> ReceivedAudio?
@@ -220,8 +210,6 @@ pub(all) enum VoiceTelemetry {
 pub(open) trait AudioSource {
   async fn next_frame(Self) -> Bytes?
 }
-
-trait DaveBackend
 
 pub(open) trait VoiceTransport {
   async fn recv(Self) -> VoiceFrame

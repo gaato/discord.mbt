@@ -15,6 +15,7 @@ fn policy_test_embed(title : String) -> @model.Embed {
     image: None,
     thumbnail: None,
     video: None,
+    audio: None,
     provider: None,
     author: None,
     fields: None,

@@ -7,6 +7,24 @@ breaking change is listed with a migration note.
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-16
+
+### Added
+
+- `CdnImageFormat::Avif` for CDN URLs, including animation for `a_` hashes.
+  Add an `Avif` case to exhaustive format matches. The default format is unchanged.
+- `Message.actor` identifies the user behind a bot join. Audio link previews
+  decode as `EmbedType::Audio` with optional `Embed.audio` metadata.
+  Add `actor: None` and `audio: None` to existing Message and Embed record
+  literals respectively. The outgoing Embed constructor needs no change.
+
+### Changed
+
+- Text Display content over 4,000 characters now fails message and modal
+  validation before sending. Split longer text between components.
+- Native and Wasm servers use MoonBit 1.0.0-rc2's single-connection accept
+  API and address accessors. Users of 0.10.22 can keep `gaato/discord@0.19.2`.
+
 ## [0.19.2] - 2026-11-21
 
 ### Changed

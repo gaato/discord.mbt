@@ -1,22 +1,22 @@
 ///|
 /// Discord REST client: token + HTTP transport + rate limiter.
-pub struct Client {
-  priv token : String
+struct Client {
+  token : String
   // The transport this client created and therefore closes.
-  priv owned_transport : @backend.AsyncBackend?
-  priv max_retries : Int32
-  priv backend : Backend
-  priv base_url : String
-  priv base_path : String
-  priv default_allowed_mentions : @model.AllowedMentions
-  priv middleware_ : Array[HttpMiddleware]
-  priv telemetry_ : Array[(@telemetry.TelemetryEvent) -> Unit raise]
-  priv warn_ : Ref[(String) -> Unit]
-  priv clock_ : &@hclock.Clock
+  owned_transport : @backend.AsyncBackend?
+  max_retries : Int32
+  backend : Backend
+  base_url : String
+  base_path : String
+  default_allowed_mentions : @model.AllowedMentions
+  middleware_ : Array[HttpMiddleware]
+  telemetry_ : Array[(@telemetry.TelemetryEvent) -> Unit raise]
+  warn_ : Ref[(String) -> Unit]
+  clock_ : &@hclock.Clock
   // Shared with the runtime's retry rule, which resends nothing once set.
-  priv closed_ : Ref[Bool]
+  closed_ : Ref[Bool]
   // Fed by the runtime's observer; an offline client never records.
-  priv invalid_ : InvalidRequests
+  invalid_ : InvalidRequests
 }
 
 ///|
@@ -31,7 +31,7 @@ priv enum Backend {
 
 ///|
 /// Library version, sent in the User-Agent header.
-pub const VERSION : String = "0.19.2"
+pub const VERSION : String = "0.20.0"
 
 ///|
 /// The largest decoded response body the client buffers, the same 64 MiB

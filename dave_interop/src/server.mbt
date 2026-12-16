@@ -6,9 +6,9 @@
 
 ///|
 /// Signs DAVE proposals as the voice gateway's MLS external sender.
-pub struct VoiceServer {
-  priv key : @ecdsa.PrivateKey
-  priv group_id : UInt64
+struct VoiceServer {
+  key : @ecdsa.PrivateKey
+  group_id : UInt64
 }
 
 ///|

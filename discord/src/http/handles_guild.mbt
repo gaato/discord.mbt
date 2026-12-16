@@ -1,16 +1,16 @@
 ///|
 /// A guild id bound to the REST client that operates on it.
-pub struct GuildRef {
-  priv client : Client
-  priv guild_id : @model.GuildId
+struct GuildRef {
+  client : Client
+  guild_id : @model.GuildId
 }
 
 ///|
 /// A role id and its guild id bound to the REST client that operates on it.
-pub struct RoleRef {
-  priv client : Client
-  priv guild_id : @model.GuildId
-  priv role_id : @model.RoleId
+struct RoleRef {
+  client : Client
+  guild_id : @model.GuildId
+  role_id : @model.RoleId
 }
 
 ///|

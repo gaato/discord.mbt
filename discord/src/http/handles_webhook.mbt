@@ -1,27 +1,27 @@
 ///|
 /// A webhook id bound to the REST client for bot-authenticated management.
 /// Executing the webhook requires a token; use `WebhookRef::with_token`.
-pub struct WebhookRef {
-  priv client : Client
-  priv webhook_id : @model.WebhookId
+struct WebhookRef {
+  client : Client
+  webhook_id : @model.WebhookId
 }
 
 ///|
 /// A webhook id and URL token bound to the REST client. These operations use
 /// token authentication without the bot token and do not support audit reasons.
-pub struct WebhookTokenRef {
-  priv client : Client
-  priv webhook_id : @model.WebhookId
-  priv token : String
+struct WebhookTokenRef {
+  client : Client
+  webhook_id : @model.WebhookId
+  token : String
 }
 
 ///|
 /// A webhook message id bound to its webhook URL token and REST client.
-pub struct WebhookMessageRef {
-  priv client : Client
-  priv webhook_id : @model.WebhookId
-  priv token : String
-  priv message_id : @model.MessageId
+struct WebhookMessageRef {
+  client : Client
+  webhook_id : @model.WebhookId
+  token : String
+  message_id : @model.MessageId
 }
 
 ///|

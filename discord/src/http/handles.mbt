@@ -1,32 +1,32 @@
 ///|
 /// A channel id bound to the REST client that operates on it.
-pub struct ChannelRef {
-  priv client : Client
-  priv channel_id : @model.ChannelId
+struct ChannelRef {
+  client : Client
+  channel_id : @model.ChannelId
 }
 
 ///|
 /// A message id and its channel id bound to the REST client that operates on
 /// it.
-pub struct MessageRef {
-  priv client : Client
-  priv channel_id : @model.ChannelId
-  priv message_id : @model.MessageId
+struct MessageRef {
+  client : Client
+  channel_id : @model.ChannelId
+  message_id : @model.MessageId
 }
 
 ///|
 /// A guild member identity bound to the REST client that operates on it.
-pub struct MemberRef {
-  priv client : Client
-  priv guild_id : @model.GuildId
-  priv user_id : @model.UserId
+struct MemberRef {
+  client : Client
+  guild_id : @model.GuildId
+  user_id : @model.UserId
 }
 
 ///|
 /// A user id bound to the REST client that operates on it.
-pub struct UserRef {
-  priv client : Client
-  priv user_id : @model.UserId
+struct UserRef {
+  client : Client
+  user_id : @model.UserId
 }
 
 ///|

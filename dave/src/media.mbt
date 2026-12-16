@@ -64,9 +64,9 @@ fn check_media_configuration_status(
 /// Assign each SSRC to its codec before encrypting frames for that SSRC. The
 /// native handle is released by a finalizer; copied `Encryptor` values alias
 /// the same mutable state and must not be used concurrently.
-pub struct Encryptor {
-  priv raw : @ffi.RawEncryptor
-  priv codecs : Map[UInt32, Codec]
+struct Encryptor {
+  raw : @ffi.RawEncryptor
+  codecs : Map[UInt32, Codec]
 }
 
 ///|
@@ -189,8 +189,8 @@ pub fn Encryptor::encrypt(
 /// Applications normally keep one decryptor per remote participant. The
 /// native handle is released by a finalizer; copied `Decryptor` values alias
 /// the same mutable state and must not be used concurrently.
-pub struct Decryptor {
-  priv raw : @ffi.RawDecryptor
+struct Decryptor {
+  raw : @ffi.RawDecryptor
 }
 
 ///|

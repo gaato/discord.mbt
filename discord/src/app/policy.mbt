@@ -25,10 +25,10 @@ pub(all) enum FailureRaw {
 
 ///|
 /// Context handed to the error policy when a handler fails.
-pub struct FailureCtx {
-  priv origin_ : FailureOrigin
-  priv raw_ : FailureRaw?
-  priv warn_ : (AppWarning) -> Unit
+struct FailureCtx {
+  origin_ : FailureOrigin
+  raw_ : FailureRaw?
+  warn_ : (AppWarning) -> Unit
 }
 
 ///|

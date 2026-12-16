@@ -186,8 +186,7 @@ fn LimitChecker::modal_component(
         max=100,
         custom_id=checkbox.custom_id,
       )
-    // The reference gives Text Display no content length limit.
-    TextDisplay(_) => ()
+    TextDisplay(display) => self.text_display(path, display)
     _ => ()
   }
 }

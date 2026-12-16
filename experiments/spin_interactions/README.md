@@ -11,8 +11,10 @@ The `wit/` definitions come from
 with `discord.wit` and `deps/spin/variables.wit` defining the adapter's Spin
 world. The generated bindings were made with `wit-bindgen 0.62.0`. Version
 0.54.0 built but corrupted request/response strings with the current MoonBit
-ABI; the newer generator fixed the observed corruption. `handler.mbt` and the
-imports in the generated `moon.pkg` files are the handwritten portion.
+ABI. The newer generator fixed the observed corruption. The handwritten
+parts are `handler.mbt`, the package configuration and `gen/exports.mbt`.
+The latter gives the two component entry points their Wasm names without
+editing `ffi.mbt` when the bindings are regenerated.
 
 ## Build and test locally
 

@@ -1,9 +1,9 @@
 ///|
 /// Read-only context passed to command checks before argument decoding and
 /// handler execution.
-pub struct CheckCtx {
-  priv raw_ : @framework.CommandCtx
-  priv bot_ : AppCtx
+struct CheckCtx {
+  raw_ : @framework.CommandCtx
+  bot_ : AppCtx
 }
 
 ///|

@@ -14,9 +14,9 @@ pub using @server {type ListenError}
 
 ///|
 /// An HTTP server dispatching Discord interactions on native or moonrun Wasm.
-pub struct InteractionsServer {
-  priv address : String
-  priv runner : Ref[@async.TaskGroup?]
+struct InteractionsServer {
+  address : String
+  runner : Ref[@async.TaskGroup?]
 }
 
 ///|

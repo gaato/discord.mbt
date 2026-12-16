@@ -33,6 +33,7 @@ async fn sec_messages(p : P) -> Unit {
       image: None,
       thumbnail: None,
       video: None,
+      audio: None,
       provider: None,
       author: None,
       fields: Some([{ name: "field", value: "value", inline: Some(true), }]),

@@ -20,10 +20,10 @@ fn check_custom_id_length(custom_id : String) -> Unit raise CustomIdError {
 ///|
 /// A reversible text encoding for the state carried in a custom id.
 /// Custom encode/decode functions and `imap` mappings must preserve round trips.
-pub struct CustomIdCodec[A] {
-  priv encode_ : (A) -> String
-  priv decode_ : (String) -> A raise
-  priv validate_ : (A) -> Unit raise CustomIdError
+struct CustomIdCodec[A] {
+  encode_ : (A) -> String
+  decode_ : (String) -> A raise
+  validate_ : (A) -> Unit raise CustomIdError
 }
 
 ///|
@@ -139,9 +139,9 @@ pub fn[A] CustomIdCodec::decode(
 
 ///|
 /// A component's route identity and the codec shared by producer and handler.
-pub struct ComponentRoute[A] {
-  priv id_ : String
-  priv state_ : CustomIdCodec[A]
+struct ComponentRoute[A] {
+  id_ : String
+  state_ : CustomIdCodec[A]
 }
 
 ///|

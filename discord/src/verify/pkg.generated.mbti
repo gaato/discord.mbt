@@ -17,9 +17,7 @@ pub(all) suberror InteractionVerifierError {
 }
 
 // Types and methods
-pub struct InteractionVerifier {
-  // private fields
-}
+type InteractionVerifier
 pub fn InteractionVerifier::new(String) -> Self raise InteractionVerifierError
 pub fn InteractionVerifier::verify(Self, signature~ : String, timestamp~ : String, body~ : BytesView) -> Bool
 

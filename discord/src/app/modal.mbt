@@ -1,16 +1,16 @@
 ///|
 /// One typed input in a modal form.
-pub struct ModalField[A] {
-  priv definition_ : @model.Component
-  priv decode_ : (ModalSubmission) -> A raise HandlerError
-  priv present_ : (ModalSubmission) -> Bool
+struct ModalField[A] {
+  definition_ : @model.Component
+  decode_ : (ModalSubmission) -> A raise HandlerError
+  present_ : (ModalSubmission) -> Bool
 }
 
 ///|
 /// A composable collection of typed modal inputs.
-pub struct ModalFields[A] {
-  priv definitions_ : Array[@model.Component]
-  priv decode_ : (ModalSubmission) -> A raise HandlerError
+struct ModalFields[A] {
+  definitions_ : Array[@model.Component]
+  decode_ : (ModalSubmission) -> A raise HandlerError
 }
 
 ///|
@@ -25,19 +25,19 @@ priv struct ModalSubmission {
 /// A typed modal definition: a route id with typed state, and typed fields.
 /// The decoders are retained for the matching `on_modal` registration while
 /// `show` erases them into a `ModalHandle`.
-pub struct Modal[S, A] {
-  priv route_ : ComponentRoute[S]
-  priv title_ : String
-  priv fields_ : ModalFields[A]
+struct Modal[S, A] {
+  route_ : ComponentRoute[S]
+  title_ : String
+  fields_ : ModalFields[A]
 }
 
 ///|
 /// A type-erased modal response ready to be returned by a command or component
 /// handler.
-pub struct ModalHandle {
-  priv custom_id_ : String
-  priv title_ : String
-  priv components_ : Array[@model.Component]
+struct ModalHandle {
+  custom_id_ : String
+  title_ : String
+  components_ : Array[@model.Component]
 }
 
 ///|
@@ -679,18 +679,18 @@ fn require_component_origin(
 
 ///|
 /// Read-only modal-submit context for handlers returning an initial message.
-pub struct ModalImmediateCtx {
-  priv raw_ : @framework.ModalCtx
-  priv bot_ : AppCtx
+struct ModalImmediateCtx {
+  raw_ : @framework.ModalCtx
+  bot_ : AppCtx
 }
 
 ///|
 /// Modal-submit context available after a deferred response.
-pub struct ModalDeferredCtx {
-  priv raw_ : @framework.ModalCtx
-  priv bot_ : AppCtx
-  priv waiter_ : ComponentWaiter?
-  priv warn_ : (AppWarning) -> Unit
+struct ModalDeferredCtx {
+  raw_ : @framework.ModalCtx
+  bot_ : AppCtx
+  waiter_ : ComponentWaiter?
+  warn_ : (AppWarning) -> Unit
 }
 
 ///|

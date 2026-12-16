@@ -18,8 +18,8 @@ struct Endpoint {
 
 ///|
 fn baseline() -> Array[Endpoint] {
-  let animated = "PNG, JPEG, WebP, GIF"
-  let still = "PNG, JPEG, WebP"
+  let animated = "PNG, JPEG, WebP, AVIF, GIF"
+  let still = "PNG, JPEG, WebP, AVIF"
   [
     {
       name: "Custom Emoji",
@@ -245,7 +245,7 @@ fn audit(text : String, allow_text : String, source : String) -> Unit raise {
     if allowed.contains(name) {
       fail("duplicate allow entry: \{name}")
     }
-    allowed.add(name)
+    allowed.insert(name)
   }
   let expected = baseline()
   if actual.length() != expected.length() {
@@ -319,7 +319,10 @@ async fn main {
     })
     must_fail(() => {
       audit(
-        text.replace(old="PNG, JPEG, WebP, GIF", new="PNG, GIF"),
+        text.replace(
+          old="PNG, JPEG, WebP, AVIF, GIF",
+          new="PNG, JPEG, WebP, GIF",
+        ),
         allow,
         source,
       )

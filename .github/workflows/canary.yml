@@ -1,7 +1,7 @@
 name: Canary
 
-# Runs scripts/gates.sh, CI's toolchain-dependent MoonBit gates, on the latest
-# and nightly toolchains. When latest breaks, fix it, then move every pin to it:
+# Runs CI's MoonBit gates on latest, 1.0-rc and nightly. Only 0.10.22 uses
+# legacy-ref because current sources require the RC socket API. Pins include
 # moonbit-version, the ghcr.io/gaato/moonbit image tags, and
 # MOONBIT_INSTALL_VERSION in the workflows. template/Dockerfile instead moves
 # with the gaato/discord release its moon.mod pins. unzip extracts the libdave
@@ -9,7 +9,7 @@ name: Canary
 
 on:
   schedule:
-    # 06:47 JST, after gaato/moonbit-docker rebuilds the latest and nightly images.
+    # 06:47 JST, after gaato/moonbit-docker rebuilds the toolchain images.
     - cron: "47 21 * * *"
   workflow_dispatch:
 
@@ -20,6 +20,7 @@ jobs:
   canary:
     uses: gaato/.github/.github/workflows/moonbit-canary.yml@main
     with:
+      legacy-ref: 65cb0e7c547e7eebea3de450296a02027de72ebf # Last main before the 1.0 migration
       gates: scripts/gates.sh all
       setup: apt-get update && apt-get install -y --no-install-recommends unzip
       timeout-minutes: 40

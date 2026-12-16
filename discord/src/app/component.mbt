@@ -26,18 +26,18 @@ fn[A] ComponentHandler::ack_plan(self : ComponentHandler[A]) -> AckPlan {
 
 ///|
 /// Read-only component context for handlers returning their initial callback.
-pub struct ComponentImmediateCtx {
-  priv raw_ : @framework.ComponentCtx
-  priv bot_ : AppCtx
+struct ComponentImmediateCtx {
+  raw_ : @framework.ComponentCtx
+  bot_ : AppCtx
 }
 
 ///|
 /// Component context available after a deferred callback.
-pub struct ComponentDeferredCtx {
-  priv raw_ : @framework.ComponentCtx
-  priv bot_ : AppCtx
-  priv waiter_ : ComponentWaiter?
-  priv warn_ : (AppWarning) -> Unit
+struct ComponentDeferredCtx {
+  raw_ : @framework.ComponentCtx
+  bot_ : AppCtx
+  waiter_ : ComponentWaiter?
+  warn_ : (AppWarning) -> Unit
 }
 
 ///|

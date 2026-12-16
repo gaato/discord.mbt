@@ -1,6 +1,6 @@
 name = "gaato/discord_voice"
 
-version = "0.9.2"
+version = "0.10.0"
 
 readme = "README.md"
 
@@ -24,10 +24,10 @@ supported_targets = "native"
 warnings = "-implicit_impl_as_method"
 
 import {
-  "gaato/discord@0.19.2",
+  "gaato/discord@0.20.0",
   "gaato/dave@0.3.1",
-  "gaato/mttp_core@0.3.2",
-  "gaato/mttp@0.5.2",
+  "gaato/mttp_core@0.4.0",
+  "gaato/mttp@0.6.0",
 }
 
 options(

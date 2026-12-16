@@ -1,15 +1,15 @@
 ///|
 /// One file to upload in a `multipart/form-data` request, next to the
 /// `payload_json` part. Construct with `FileUpload(...)`.
-pub struct FileUpload {
-  priv filename : String
-  priv content : Bytes
-  priv content_type : String
-  priv description : String?
-  priv title : String?
-  priv duration_secs : Double?
-  priv waveform : String?
-  priv is_spoiler : Bool?
+struct FileUpload {
+  filename : String
+  content : Bytes
+  content_type : String
+  description : String?
+  title : String?
+  duration_secs : Double?
+  waveform : String?
+  is_spoiler : Bool?
 }
 
 ///|

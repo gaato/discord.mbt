@@ -3,9 +3,9 @@
 /// gracefully closes its intake: from then on no handler starts, and handlers
 /// waiting for capacity give up at once; handlers already running are not
 /// affected. Pass one to `App::spawner` and `App::attach`.
-pub struct HandlerIntake {
-  priv mut open : Bool
-  priv closed : @cond_var.Cond
+struct HandlerIntake {
+  mut open : Bool
+  closed : @cond_var.Cond
 }
 
 ///|

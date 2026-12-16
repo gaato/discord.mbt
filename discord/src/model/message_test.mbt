@@ -217,6 +217,7 @@ test "message decodes a full fixture with a string nonce and nested reference" {
       #|      image: None,
       #|      thumbnail: None,
       #|      video: None,
+      #|      audio: None,
       #|      provider: None,
       #|      author: None,
       #|      fields: None,
@@ -320,6 +321,7 @@ test "message decodes a full fixture with a string nonce and nested reference" {
       #|        resolved: None,
       #|        message_snapshots: None,
       #|        shared_client_theme: None,
+      #|        actor: None,
       #|      },
       #|    ),
       #|  ),
@@ -403,6 +405,7 @@ test "message decodes a full fixture with a string nonce and nested reference" {
       #|  resolved: None,
       #|  message_snapshots: None,
       #|  shared_client_theme: None,
+      #|  actor: None,
       #|}
     ),
   )
@@ -510,6 +513,7 @@ test "message encode omits absent optional fields" {
     resolved: None,
     message_snapshots: None,
     shared_client_theme: None,
+    actor: None,
   }
   inspect(
     message.to_json().stringify(),
@@ -517,6 +521,42 @@ test "message encode omits absent optional fields" {
       #|{"id":"1","channel_id":"3","author":{"id":"2","username":"neko","discriminator":"0","global_name":null,"avatar":null},"content":"hello","timestamp":"2024-01-01T00:00:00Z","edited_timestamp":null,"tts":false,"mention_everyone":false,"mentions":[],"mention_roles":[],"attachments":[],"embeds":[],"pinned":false,"type":0}
     ),
   )
+}
+
+///|
+test "a bot join message distinguishes the actor from the author" {
+  let wire : Json = {
+    "id": "1",
+    "channel_id": "2",
+    "author": {
+      "id": "3",
+      "username": "bot",
+      "discriminator": "0",
+      "avatar": null,
+      "bot": true,
+    },
+    "actor": {
+      "id": "4",
+      "username": "inviter",
+      "discriminator": "0",
+      "avatar": null,
+    },
+    "content": "",
+    "timestamp": "2026-12-01T00:00:00Z",
+    "edited_timestamp": null,
+    "tts": false,
+    "mention_everyone": false,
+    "mentions": [],
+    "mention_roles": [],
+    "attachments": [],
+    "embeds": [],
+    "pinned": false,
+    "type": 7,
+  }
+  let message : @model.Message = @json.from_json(wire)
+  assert_eq(message.author.username, "bot")
+  assert_eq(message.actor.unwrap().username, "inviter")
+  assert_eq(message.to_json(), wire)
 }
 
 ///|

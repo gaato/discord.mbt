@@ -92,6 +92,7 @@ pub(all) enum CdnImageFormat {
   Jpeg
   Webp
   Gif
+  Avif
 }
 
 #derive(Eq, @debug.Debug)

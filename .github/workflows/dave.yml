@@ -47,7 +47,7 @@ jobs:
         target: [js, wasm]
     env:
       MBT_DAVE_NATIVE_ROOT: /definitely/missing/dave-must-not-bootstrap
-      MOONBIT_INSTALL_VERSION: "0.10.22+124d61d05"
+      MOONBIT_INSTALL_VERSION: "1.0.0-rc2+ca74ebe6d"
 
     steps:
       - name: Check out repository
@@ -96,7 +96,7 @@ jobs:
             runner: windows-2025
     env:
       MBT_DAVE_REQUIRE_NATIVE: "1"
-      MOONBIT_INSTALL_VERSION: "0.10.22+124d61d05"
+      MOONBIT_INSTALL_VERSION: "1.0.0-rc2+ca74ebe6d"
 
     steps:
       - name: Check out repository
@@ -124,7 +124,7 @@ jobs:
           $installer = Join-Path $env:RUNNER_TEMP "install-moonbit.ps1"
           Invoke-WebRequest -Uri "https://cli.moonbitlang.com/install/powershell.ps1" -OutFile $installer
           $actual = (Get-FileHash -Algorithm SHA256 $installer).Hash.ToLowerInvariant()
-          if ($actual -ne "1b36c041bb5089a579a4ced44f0b8f1d8c21caddcb5a980bc31027955f9b720a") {
+          if ($actual -ne "f5ba0e0e0a534be7d75e8f3fbf9c9a236dc1f96a90fcdb94a781eb4f0da760f8") {
             throw "MoonBit installer SHA-256 mismatch: $actual"
           }
           & $installer

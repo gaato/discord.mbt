@@ -224,9 +224,7 @@ pub fn AllowedMentionType::to_json(Self) -> @json.Json
 pub impl @json.ToJson for AllowedMentionType
 
 #derive(@debug.Debug)
-pub struct AllowedMentions {
-  // private fields
-}
+type AllowedMentions
 pub fn AllowedMentions::AllowedMentions(parse? : Array[AllowedMentionType], roles? : Array[Id[RoleMarker]], users? : Array[Id[UserMarker]], replied_user? : Bool) -> Self raise AllowedMentionsError
 pub fn AllowedMentions::none() -> Self
 pub fn AllowedMentions::safe_default() -> Self
@@ -1350,6 +1348,7 @@ pub(all) struct Embed {
   image : EmbedImage?
   thumbnail : EmbedThumbnail?
   video : EmbedVideo?
+  audio : EmbedAudio?
   provider : EmbedProvider?
   author : EmbedAuthor?
   fields : Array[EmbedField]?
@@ -1358,6 +1357,15 @@ pub(all) struct Embed {
 }
 pub fn Embed::Embed(title? : String, description? : String, url? : String, timestamp? : Timestamp, color? : Int32, footer? : EmbedFooter, image? : EmbedImage, thumbnail? : EmbedThumbnail, author? : EmbedAuthor, fields? : Array[EmbedField]) -> Self
 pub fn Embed::to_json(Self) -> @json.Json
+
+#derive(@debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct EmbedAudio {
+  url : String?
+  proxy_url : String?
+  content_type : String?
+  description : String?
+}
+pub fn EmbedAudio::to_json(Self) -> @json.Json
 
 #derive(@debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct EmbedAuthor {
@@ -1438,6 +1446,7 @@ pub(all) enum EmbedType {
   Rich
   Image
   Video
+  Audio
   Gifv
   Article
   Link
@@ -2962,6 +2971,7 @@ pub(all) struct Message {
   resolved : ResolvedData?
   message_snapshots : Array[MessageSnapshot]?
   shared_client_theme : SharedClientTheme?
+  actor : User?
 }
 pub fn Message::to_json(Self) -> @json.Json
 

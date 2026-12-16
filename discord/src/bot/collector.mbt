@@ -25,10 +25,10 @@ priv struct EventCollector {
 /// One expected gateway event, from `GatewayCtx::expect_event`. It is
 /// registered when created, separately from waiting, so a caller can install
 /// it before sending the command that makes Discord dispatch the event.
-pub struct PendingEvent[T] {
-  priv collector : EventCollector
-  priv waiter : EventWaiter
-  priv event_type : EventType[T]
+struct PendingEvent[T] {
+  collector : EventCollector
+  waiter : EventWaiter
+  event_type : EventType[T]
 }
 
 ///|

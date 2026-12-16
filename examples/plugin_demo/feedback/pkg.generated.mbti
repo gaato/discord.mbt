@@ -18,9 +18,7 @@ pub(all) struct FeedbackConfig {
 }
 pub fn FeedbackConfig::FeedbackConfig(destination_channel~ : @model.Id[@model.ChannelMarker], cooldown_seconds? : Int32) -> Self
 
-pub struct FeedbackFeature {
-  // private fields
-}
+type FeedbackFeature
 pub fn FeedbackFeature::FeedbackFeature(FeedbackConfig) -> Self
 pub fn FeedbackFeature::install(Self, @app.AppBuilder) -> Unit
 pub fn FeedbackFeature::stored_count(Self) -> Int32

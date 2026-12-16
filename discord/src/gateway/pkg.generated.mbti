@@ -38,9 +38,7 @@ pub(all) suberror TransportClosed {
 }
 
 // Types and methods
-pub struct CommandLimiter {
-  // private fields
-}
+type CommandLimiter
 pub fn CommandLimiter::CommandLimiter(limit? : Int32, window_ms? : Int32, clock? : &@rt.Clock) -> Self
 pub async fn CommandLimiter::acquire(Self) -> Unit
 
@@ -74,9 +72,7 @@ pub(all) struct Session {
 }
 pub fn Session::to_json(Self) -> @json.Json
 
-pub struct Shard {
-  // private fields
-}
+type Shard
 pub async fn Shard::close(Self) -> Unit noraise
 pub fn Shard::latency_ms(Self) -> Int64?
 pub async fn Shard::next(Self) -> ShardEvent

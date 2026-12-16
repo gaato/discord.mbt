@@ -6,7 +6,7 @@ import {
   runInDurableObject,
   waitOnExecutionContext,
 } from "cloudflare:test";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import worker from "../entry.js";
 
 const stub = () => env.GATEWAY.get(env.GATEWAY.idFromName("gateway"));
@@ -67,6 +67,16 @@ afterEach(async () => {
 });
 
 describe("Gateway Durable Object", () => {
+  // The first dynamic import also transforms the generated bot. Keep that
+  // work in setup, inside a real event where crypto.getRandomValues is legal.
+  // The start/stop ordering test below controls its own pending import.
+  beforeAll(async () => {
+    await runInDurableObject(stub(), async (instance) => {
+      const module = await instance.loadModule();
+      expect(typeof module.start_bot).toBe("function");
+    });
+  });
+
   it("keeps controls private and explicit stop survives alarms and cron", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => {
       throw new Error("local connector refused");

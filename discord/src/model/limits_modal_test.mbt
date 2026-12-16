@@ -661,7 +661,7 @@ test "realistic fully valid modal and unbounded text display" {
   )
   debug_inspect(
     @model.modal_limit_violations(title="Information", components=[
-      TextDisplay({ id: None, content: "x".repeat(10000), }),
+      TextDisplay({ id: None, content: "x".repeat(4000), }),
       Unknown({ "type": 999, "custom_id": limit_text(101) }),
     ]),
     content="[]",

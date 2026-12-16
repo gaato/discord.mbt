@@ -56,16 +56,16 @@ fn[C] insert_route(
 ///
 /// Registration methods return `self` for chaining. Feed every
 /// `InteractionCreate` gateway event to `process`.
-pub struct Framework {
-  priv client : @dhttp.Client
-  priv application_id : @model.ApplicationId
-  priv commands : Map[String, CommandEntry]
-  priv autocompletes : Map[String, async (AutocompleteCtx) -> Unit]
-  priv components : Array[(RoutePattern, async (ComponentCtx) -> Unit)]
-  priv modals : Array[(RoutePattern, async (ModalCtx) -> Unit)]
-  priv waiters : Array[ComponentWaiter]
-  priv mut error_hook : (async (String, Error) -> Unit)?
-  priv clock : &@hclock.Clock
+struct Framework {
+  client : @dhttp.Client
+  application_id : @model.ApplicationId
+  commands : Map[String, CommandEntry]
+  autocompletes : Map[String, async (AutocompleteCtx) -> Unit]
+  components : Array[(RoutePattern, async (ComponentCtx) -> Unit)]
+  modals : Array[(RoutePattern, async (ModalCtx) -> Unit)]
+  waiters : Array[ComponentWaiter]
+  mut error_hook : (async (String, Error) -> Unit)?
+  clock : &@hclock.Clock
 }
 
 ///|

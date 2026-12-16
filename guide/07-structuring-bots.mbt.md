@@ -194,9 +194,9 @@ the struct value:
 
 ```mbt check
 ///|
-pub struct FeedbackFeature {
-  priv config_ : FeedbackConfig
-  priv mut stored_ : Int32
+struct FeedbackFeature {
+  config_ : FeedbackConfig
+  mut stored_ : Int32
 }
 
 ///|

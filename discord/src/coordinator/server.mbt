@@ -1,8 +1,8 @@
 ///|
 /// A lightweight TCP coordinator shared by multiple bot processes.
-pub struct Coordinator {
-  priv address : String
-  priv runner : Ref[@async.TaskGroup?]
+struct Coordinator {
+  address : String
+  runner : Ref[@async.TaskGroup?]
 }
 
 ///|

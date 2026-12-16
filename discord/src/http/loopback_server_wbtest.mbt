@@ -34,7 +34,7 @@ async fn with_recording_server(
           conn.send_response(status, reason_of(status), extra_headers={
             "Content-Type": "application/json",
           })
-          conn.text.write(body)
+          conn.write(@utf8.encode(body))
         }
         conn.end_response()
       })
@@ -78,7 +78,7 @@ async test "a stalled response body times out and releases the bucket once" {
         conn.send_response(200, "OK", extra_headers={
           "Content-Type": "application/json",
         })
-        conn.text.write("{")
+        conn.write(b"{")
         conn.flush_partial_data()
         @async.sleep(60000)
         conn.end_response()

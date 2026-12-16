@@ -9,6 +9,7 @@ pub(all) enum CdnImageFormat {
   Jpeg
   Webp
   Gif
+  Avif
 }
 
 ///|
@@ -18,6 +19,7 @@ fn CdnImageFormat::extension(self : CdnImageFormat) -> String {
     Jpeg => "jpeg"
     Webp => "webp"
     Gif => "gif"
+    Avif => "avif"
   }
 }
 
@@ -74,7 +76,7 @@ fn hashed_asset_url(
   if !animated && format == Gif {
     raise UnsupportedFormat(endpoint=directory, format~)
   }
-  let query = if animated && hash.is_animated() && format == Webp {
+  let query = if animated && hash.is_animated() && format is (Webp | Avif) {
     "?animated=true"
   } else {
     ""
@@ -87,7 +89,8 @@ fn hashed_asset_url(
 
 ///|
 /// Build a user avatar CDN URL. Animated hashes default to GIF; other hashes
-/// default to PNG.
+/// default to PNG. Request `Avif` or `Webp` to preserve animation even for
+/// uploads that Discord cannot convert cleanly to GIF.
 ///
 /// ```mbt check
 /// test "build avatar and emoji CDN URLs" {
