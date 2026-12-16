@@ -143,6 +143,27 @@ jobs:
       - name: Test against native libdave
         run: moon test --target native --release --deny-warn
 
+      # This verification branch uses the merged source until the corresponding
+      # packages are on Mooncakes. The release branch still checks the registry.
+      - name: Check out the reviewed mttp modules
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: gaato/mttp
+          ref: ef006a38c5181b16092c83531abf5ca5e998f32a
+          path: _rc2
+          persist-credentials: false
+          sparse-checkout: |
+            mttp_core
+            mttp
+
+      - name: Include both RC2 modules in the test workspace
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: .
+        env:
+          MOON_WORK: ""
+        run: moon work use _rc2/mttp_core _rc2/mttp
+
       # dave_interop/ signs proposals as a stand-in voice server to drive
       # commits, Welcomes, and media keys through the real libdave. It is a
       # workspace member, so this step leaves MOON_WORK unset.

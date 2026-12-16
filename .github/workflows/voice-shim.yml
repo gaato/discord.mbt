@@ -161,6 +161,27 @@ jobs:
           & $installer
           "$HOME\.moon\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
+      # This verification branch uses the merged source until the corresponding
+      # packages are on Mooncakes. The release branch still checks the registry.
+      - name: Check out the reviewed mttp modules
+        if: github.event_name == 'workflow_dispatch' && matrix.moonbit_smoke
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: gaato/mttp
+          ref: ef006a38c5181b16092c83531abf5ca5e998f32a
+          path: _rc2
+          persist-credentials: false
+          sparse-checkout: |
+            mttp_core
+            mttp
+
+      - name: Include both RC2 modules in the test workspace
+        if: github.event_name == 'workflow_dispatch' && matrix.moonbit_smoke
+        working-directory: .
+        env:
+          MOON_WORK: ""
+        run: moon work use _rc2/mttp_core _rc2/mttp
+
       - name: Test MoonBit loader integration
         if: matrix.moonbit_smoke
         env:
