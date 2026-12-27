@@ -16,5 +16,5 @@ warnings = "-implicit_impl_as_method"
 import {
   "gaato/discord@0.20.0",
   "gaato/discord_voice@0.10.0",
-  "gaato/mttp_core@0.4.0",
+  "gaato/mttp_core@0.4.1",
 }
